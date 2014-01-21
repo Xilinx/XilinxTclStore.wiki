@@ -79,7 +79,7 @@ proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 ,}} {
 ```
 
 2. Add the commands that you would like to export to the top of each file.  It is important
-that you are explicit about the commands, in other words, do *not* use wildcards.
+  that you are explicit about the commands, in other words, do *not* use wildcards.
 ```tcl
 # tclapp/mycompany/myapp/myfile.tcl
 namespace eval ::tclapp::mycompany::myapp {
@@ -92,7 +92,7 @@ proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 ,}} {
 ```
 
 3. You **must** have 4 "meta-comments" which describe your procedure interfaces - inside of the procedures,
-and each meta-comment **must** be seperated by new lines (without comments)
+  and each meta-comment **must** be seperated by new lines (without comments)
 ```tcl
 # tclapp/mycompany/myapp/myfile.tcl
 namespace eval ::tclapp::mycompany::myapp {
@@ -113,12 +113,12 @@ proc ::tclapp::xilinx::test::myproc1 {arg1 {optional1 ,}} {
 
     # Categories: xilinxtclstore, projutils
 
-
     ...
 }
 ```
-Each of these meta-comments is interpreted by Vivado at run-time. It is critical that they be present and correct in your app
-or it may not function correctly. The following is a description of each meta-comment.
+
+  Each of these meta-comments is interpreted by Vivado at run-time. It is critical that they be present and correct in your app
+  or it may not function correctly. The following is a description of each meta-comment.
 
 #### Summary
 
@@ -206,36 +206,36 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 ### Check the App before you Deploy
 
 1. Set XILINX_TCLAPP_REPO to point where the local XilinxTclStore is
-```bash
-export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
-```
-or just the path
-```bash
-export XILINX_TCLAPP_REPO=<WORKING_DIR>
-```
-Run Vivado
-```bash
-vivado -mode tcl
-```
-
-When the env variable is set, Vivado automatically adds the location of the repository to the
-auto_load path in Tcl.
+  ```bash
+  export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
+  ```
+  or just the path
+  ```bash
+  export XILINX_TCLAPP_REPO=<WORKING_DIR>
+  ```
+  Run Vivado
+  ```bash
+  vivado -mode tcl
+  ```
+  
+  When the env variable is set, Vivado automatically adds the location of the repository to the
+  auto_load path in Tcl.
 
 2. Start testing<p>
 
-Require the package that was provided by the app
+  Require the package that was provided by the app
 
-```tcl
-vivado% package require ::tclapp::mycompany::myapp
-```
+  ```tcl
+  vivado% package require ::tclapp::mycompany::myapp
+  ```
 
-Optionally import an exported proc
+  Optionally import an exported proc
 
-```tcl
-namespace import ::tclapp::mycompany::myapp::*
-myproc1
-...
-```
+  ```tcl
+  namespace import ::tclapp::mycompany::myapp::*
+  myproc1
+  ...
+  ```
 
 ### Setting up a per repository User Name and Email
 
