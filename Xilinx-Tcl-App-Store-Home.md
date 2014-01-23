@@ -14,9 +14,21 @@ tclstore@xilinx.com
 
 ------------------------------
 
-## For the Contributor
+## Setup for the Contributor
 
 [Setup Flow for the Contributor](Contributor-Setup-Steps)
+
+------------------------------
+
+## How to Contribute a New App to the Repository
+
+[Adding a new app to the repository](Adding-a-New-App-to-the-Repository)
+
+------------------------------
+
+## How to Modify an Existing App in the Repository
+
+[Modify an existing app in the repository](Modify-an-App-in-the-Repository)
 
 ------------------------------
 
@@ -25,8 +37,4 @@ tclstore@xilinx.com
 [How to test the pull request before merging](Gatekeeper-Testing-Pull-Request)
 
 ------------------------------
-
-## How to Contribute a New App to the Repository
-
-[Adding a new app to the repository](Adding-a-New-App-to-the-Repository)
 
