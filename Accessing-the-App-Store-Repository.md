@@ -9,8 +9,12 @@ In the menu bar, go choose Tools->Tcl App Store
 # Installing an App
 Choose your app and click on install.  The procs defined in the app are now available on subsequent Vivado sessions.  Procs are pulled to the global namespace and appear like native vivado built in commands.  Tcl commands also show up in the help infrastructure.
 
+[[/images/TclAppStoreGUI-Install.png|align=center|width=1241px|alt=Figure 1 - Install an App]]
+
 # Uninstalling an App
 Select the app that you have installed.  In the details section there is a hyperlink to uninstall.  Once you have uninstalled, the procs are no longer available at the Tcl command line.
+
+[[/images/TclAppStoreGUI-Uninstall.png|align=center|width=1241px|alt=Figure 2 - Uninstall an App]]
 
 # Refreshing the Repository
 Click on the Refresh button in the App Store dialog.  This will query the git repository and refresh the app catalog to get the latest version of each app.
