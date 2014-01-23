@@ -10,7 +10,7 @@ tclstore@xilinx.com
 ------------------------------
 
 ## Contents
-[How to use the app store](Using-an-app-from-the-app-store)
+[How to use the App Store](Accessing-the-App-Store-Repository)
 
 ------------------------------
 
