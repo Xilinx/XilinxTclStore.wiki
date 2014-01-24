@@ -19,8 +19,11 @@
 5. Who are the app owners?
 
   projUtils:  Raj Klair (tclstore@xilinx.com)
+  
   designUtils:  David Pefourque (dpefour@xilinx.com)
+  
   diff:  Nik Cimino (tclstore@xilinx.com)
+  
   tk_tunnel:  Nik Cimino (tclstore@xilinx.com)
 
   Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
