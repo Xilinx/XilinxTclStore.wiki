@@ -6,11 +6,7 @@
 
 2. How do I request the permission to add a new app?
 
-<<<<<<< HEAD
 The contributor should get permission to create a new app from the Xilinx Gate Keepers.
-=======
-  The contributor should get the permission to create a new app to the Gate Keepers.
->>>>>>> a71782eb8dfc120cb5962112eabcdbbecab132a0
 
 3. How do I get permission to add a new company name to the repository?
 
@@ -21,18 +17,15 @@ The contributor should get permission to create a new app from the Xilinx Gate K
   The Gate Keepers are Greg Daughtry (daughtry@xilinx.com) and David Pefourque (dpefour@xilinx.com).
 
 5. Who are the app owners?
-projUtils:  Raj Klair (tclstore@xilinx.com)
-designUtils:  David Pefourque (dpefour@xilinx.com)
-diff:  Nik Cimino (tclstore@xilinx.com)
-tk_tunnel:  Nik Cimino (tclstore@xilinx.com)
 
-  Each app has one owner. You need to owner's permission to be able to add a script to an existing app.
+  projUtils:  Raj Klair (tclstore@xilinx.com)
+  designUtils:  David Pefourque (dpefour@xilinx.com)
+  diff:  Nik Cimino (tclstore@xilinx.com)
+  tk_tunnel:  Nik Cimino (tclstore@xilinx.com)
 
-<<<<<<< HEAD
-For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contributio (pull access) for the app - you can also issue a pull request from git.
-=======
+  Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
+
 6. Who to contact for a bug report or an enhancement request?
 
-  For any bug report or an enhancement request, please contact the owner of the script or the App Owner.
->>>>>>> a71782eb8dfc120cb5962112eabcdbbecab132a0
+  For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contributio (pull access) for the app - you can also issue a pull request from git.
 
