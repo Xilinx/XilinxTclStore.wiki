@@ -1,4 +1,4 @@
-# Setup Flow for the Contributor
+# Initial Setup Flow for the Contributor
 
 The contributor must follow the following steps to setup the GitHub account and prepare the local repository.
 

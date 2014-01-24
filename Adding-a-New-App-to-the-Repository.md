@@ -12,6 +12,20 @@ export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
 Some of the Tcl app related commmands in Vivado require a Tcl repo to be present so it is important the
 env variable is set before you start Vivado.  Once this is set - do not change it without restarting vivado, we do not currently support multiple repos, and there can be issues if code is not located where it is expected.  We will improve this over time.
 
+Note: it is recommended to use an absolute path for the repository
+
+### Change the Tcl repository location from within Vivado
+
+The location of the Tcl app repository can also be specified from within Vivado with the following parameter:
+
+```tcl
+set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
+```
+
+Once the parameter has been changed, it is necessary to uninstall and re-install an app to reflect the changes and have the app load from the new Tcl repository.
+
+Note: it is recommended to use an absolute path for the repository
+
 ### Fetch and merge updates to your cloned repository
 
 If you have already cloned the repository, then you may want to fetch and merge the latest updates into your clone.<p>
