@@ -66,6 +66,10 @@ Select the app that you have installed.  In the details section there is a hyper
 
 [[/images/TclAppStoreGUI-Uninstall.png|align=center|width=1241px|alt=Figure 3 - Uninstall an App]]
 
+# Updating an App
+
+If after refreshing the catalog a new version of an app is available, the app can be automatically updated by pusing the *Update* button.
+
 # Refreshing the Repository
 Click on the Refresh button in the App Store dialog.  This will query the git repository and refresh the app catalog to get the latest version of each app.
 
