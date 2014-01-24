@@ -1,12 +1,12 @@
 # Frequently Asked Questions
 
-1. How do I request the permission to add a new script to an existing app?
+1. How do I request permission to add a new script to an existing app?
 
-  To add a new script to an existing app, the contributor should get the permission from the App Owner. If the App Owner does not think that the script fit in the app's objectives, the contributor can also add the script to a different app or create a new app.
+  To add a new script to an existing app, the contributor should get the permission from the App Owner. If the App Owner does not think that the script fit the app objectives, the contributor can also add the script to a different app or create a new app.
 
 2. How do I request the permission to add a new app?
 
-The contributor should get the permission to create a new app to the Gate Keepers.
+The contributor should get permission to create a new app from the Xilinx Gate Keepers.
 
 3. How do I get permission to add a new company name to the repository?
 
@@ -17,8 +17,12 @@ The contributor should get the permission to create a new company name from the 
 The Gate Keepers are Greg Daughtry (daughtry@xilinx.com) and David Pefourque (dpefour@xilinx.com).
 
 5. Who are the app owners?
+projUtils:  Raj Klair (tclstore@xilinx.com)
+designUtils:  David Pefourque (dpefour@xilinx.com)
+diff:  Nik Cimino (tclstore@xilinx.com)
+tk_tunnel:  Nik Cimino (tclstore@xilinx.com)
 
 5. Who to contact for a bug report or an enhancement request?
 
-For any bug report or an enhancement request, please contact the owner of the script or the App Owner.
+For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contributio (pull access) for the app - you can also issue a pull request from git.
 
