@@ -6,7 +6,7 @@
 
 2. How do I request the permission to add a new app?
 
-The contributor should get permission to create a new app from the Xilinx Gate Keepers.
+  The contributor should get permission to create a new app from the Xilinx Gate Keepers.
 
 3. How do I get permission to add a new company name to the repository?
 
@@ -25,7 +25,7 @@ The contributor should get permission to create a new app from the Xilinx Gate K
 
   Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
 
-6. Who to contact for a bug report or an enhancement request?
+6. Who do I contact for a bug report or an enhancement request?
 
   For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contributio (pull access) for the app - you can also issue a pull request from git.
 
