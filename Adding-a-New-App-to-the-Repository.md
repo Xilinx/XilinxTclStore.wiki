@@ -22,7 +22,7 @@ The location of the Tcl app repository can also be specified from within Vivado 
 set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
 ```
 
-Once the parameter has been changed, it is necessary to uninstall and re-install an app to reflect the changes and have the app load from the new Tcl repository.
+Once the parameter has been changed, it is necessary to uninstall and re-install an app to reflect the changes and have the app loaded from the new Tcl repository.
 
 Note: it is recommended to use an absolute path for the repository
 
@@ -211,7 +211,7 @@ vivado -mode tcl -nolog -nojournal
 
 There should be a lint_files command available at this point:
 ```tcl
-Vivado% lint_files [glob XilinxTclStore/tclapp/mycompany/myapp/*.tcl]
+Vivado% lint_files [glob <WORKING_DIR>/tclapp/mycompany/myapp/*.tcl]
 ```
 
 Correct anything the linter identifies as a problem.  Exit Vivado when you are done.
@@ -235,7 +235,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   When the env variable is set, Vivado automatically adds the location of the repository to the
   auto_load path in Tcl.
 
-2. Start testing<p>
+2. Start testing
 
   Require the package that was provided by the app
 
@@ -249,6 +249,14 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   namespace import ::tclapp::mycompany::myapp::*
   myproc1
   ...
+  ```
+
+3. Check that the script can be sourced
+
+  Any error that would come at the time the script is sourced would prevent the entire app from being loaded.
+
+  ```tcl
+  source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
   ```
 
 ### Setting up a per repository User Name and Email
