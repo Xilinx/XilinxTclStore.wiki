@@ -42,6 +42,7 @@ tclstore@xilinx.com
 ## For the Gate Keeper and App Owner
 
 [How to test the pull request before merging](Gatekeeper-Testing-Pull-Request)
+
 [How to merge a pull request after testing](Gatekeeper-Merging-Pull-Request) (Gate Keeper only)
 
 ------------------------------
