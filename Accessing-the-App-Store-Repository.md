@@ -1,9 +1,9 @@
-# Access During Beta Program (2013.4)
+# Accessing App Store During Beta Program (2013.4)
 During the beta program, this is controlled by the following param:
 
 `set_param gui.enableTclAppStore 1`
 
-# To Open and Browse the Repository
+# Opening and Browsing the App Repository
 In the menu bar, go choose *Tools->Tcl App Store*
 
 # Installing an App
@@ -16,6 +16,50 @@ The following screenshot highlight the steps. It is recommended to refresh the c
 Once the app has been installed, the list Tcl procs available from the app is reported along with a one-line summary.
 
 [[/images/TclAppStoreGUI-ListProcs.png|align=center|width=1241px|alt=Figure 2 - Available Tcl Procs]]
+
+# Accessing the Tcl procs from an Installed App
+
+Once an app has been installed, all the procs that belong to this app can be accessed in two different ways:
+
+1. From the *::xilinx* namespace. When Vivado starts, an entry point (a wrapper) is automatically created for all the procs of all the installed apps under the *::xilinx* namespace.
+2. From the app namespace *::tclapp::xilinx::mycompany::myapp* where the proc has been defined.
+
+For example, once *designutils* has been installed, the proc *report_parts* can be accessed as illustrated below:
+
+```tcl
+vivado> ::xilinx::report_parts
+vivado> ::tclapp::xilinx::designutils::report_parts
+```
+
+The advantage of calling the proc from the *::xilinx* namespace is that the wrapper that is automatically created supports number of default command line arguments such as -help, -verbose and -quiet
+
+```tcl
+vivado> ::xilinx::report_parts -help
+xilinx::report_parts
+
+Description: 
+(User-written application)
+report all the available parts that match a pattern
+
+
+Syntax: 
+xilinx::report_parts  [-quiet] [-verbose] [<pattern>]
+
+Returns: 
+0
+
+
+Usage: 
+  Name         Description
+  ------------------------
+  [-quiet]     Ignore command errors
+  [-verbose]   Suspend message limits during command execution
+  [<pattern>]  Pattern for part names
+               Default: *
+
+Categories: 
+xilinctclstore, designutils, user-written
+```
 
 # Uninstalling an App
 Select the app that you have installed.  In the details section there is a hyperlink to uninstall.  Once you have uninstalled, the procs are no longer available at the Tcl command line.

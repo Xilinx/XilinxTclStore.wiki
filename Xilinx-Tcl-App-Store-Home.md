@@ -9,7 +9,8 @@ tclstore@xilinx.com
 
 ------------------------------
 
-## Contents
+## Accessing the Tcl App Store
+
 [How to use the App Store](Accessing-the-App-Store-Repository)
 
 ------------------------------
