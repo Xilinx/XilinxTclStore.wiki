@@ -58,7 +58,7 @@ Usage:
                Default: *
 
 Categories: 
-xilinctclstore, designutils, user-written
+xilinxtclstore, designutils, user-written
 ```
 
 # Uninstalling an App
