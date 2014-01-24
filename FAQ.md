@@ -17,14 +17,14 @@
   The Gate Keepers are Greg Daughtry (daughtry@xilinx.com) and David Pefourque (dpefour@xilinx.com).
 
 5. Who are the app owners?
-
-  projUtils:  Raj Klair (tclstore@xilinx.com)
   
   designUtils:  David Pefourque (dpefour@xilinx.com)
+
+  projUtils:  Raj Klair (rvklair@xilinx.com)
   
-  diff:  Nik Cimino (tclstore@xilinx.com)
+  diff:  Nik Cimino (nikc@xilinx.com)
   
-  tk_tunnel:  Nik Cimino (tclstore@xilinx.com)
+  tk_tunnel:  Nik Cimino (nikc@xilinx.com)
 
   Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
 
