@@ -78,8 +78,10 @@ Refer to *Figure 1* above for the location of the *Refresh* button.
 
 # Disabling Catalog Refresh
 For some companies that are concerned about applications querying information outside their firewall, there is a feature to disable refreshing of the repository.  This prevents Vivado from querying the app catalog - and users are limited to the current static version of the repo.  To disable refresh capability, the following Tcl param can be set in the startup init.tcl script for all Vivado sessions:
-'set_param tclapp.enableGitAccess 0'
+
+`set_param tclapp.enableGitAccess 0`
 
 #Shared or Local Repositories
 Vivado supports local repositories for sharing code locally rather than through the publicly git repository.  This is used for testing and local development of new apps, as well as to share private repos that should not be accessible to the public.  Make sure this param is set prior to opening the repo browse view - and do not change this value during your Vivado session.    To point Vivado to a local repo, the following parameter can be set:
-'set_param tclapp.sharedRepoPath <PATH_TO_LOCAL_REPO>'
+
+`set_param tclapp.sharedRepoPath <PATH_TO_LOCAL_REPO>`
