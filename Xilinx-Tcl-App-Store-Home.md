@@ -47,12 +47,6 @@ tclstore@xilinx.com
 
 ------------------------------
 
-## Tcl App Store Mechanisms
-
-[Explanation of the underlying mechanisms](Tcl-App-Store-Mechanisms)
-
-------------------------------
-
 ## Frequently Asked Questions
 
 [Click here to access the FAQ page](FAQ)
