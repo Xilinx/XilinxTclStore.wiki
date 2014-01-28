@@ -32,3 +32,7 @@
 
   For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contribution (pull) access for the app - you can also issue a pull request from git.  For infrastructure enhancements, please contact tclstore@xilinx.com.
 
+7. Do apps have versions?  How does it work?
+
+  Yes.  [Click Here for Version Explanation](App-Versions)
+
