@@ -36,3 +36,6 @@
 
   Yes.  [Click Here for Version Explanation](App-Versions)
 
+8. How does this stuff work under the hood?
+
+  [Click Here for some background on underlying mechanisms](Tcl-App-Store-Mechanisms)
