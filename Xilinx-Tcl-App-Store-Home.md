@@ -39,11 +39,21 @@ tclstore@xilinx.com
 
 ------------------------------
 
-## For the Gate Keeper and App Owner
+## For the App Owner
 
-[How to test the pull request before merging](Gatekeeper-Testing-Pull-Request)
+[How to test the pull request before requesting the merge](Gatekeeper-Testing-Pull-Request)
 
-[How to merge a pull request after testing](Gatekeeper-Merging-Pull-Request) (Gate Keeper only)
+------------------------------
+
+## For the Gate Keeper
+
+Once a new pull request has been submited by a contributor, it's the role of the Gate Keeper to notify the App Owner(s) of the pull request.
+
+Most of the pull request will most likely cover a single app but it could be that a single pull request covers multiple apps at once. In this case, each of the App Owners must test and validate their own app.
+
+Once the App Owner(s) gave the blessing for the merge, the Gate Keeper can complete the pull request and merge it inside Xilinx repository:
+
+[How to merge a pull request after blessing from the App Owner](Gatekeeper-Merging-Pull-Request)
 
 ------------------------------
 

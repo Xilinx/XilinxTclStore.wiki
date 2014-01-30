@@ -7,15 +7,15 @@ Each app is compatible with the Tcl package mechanism ans has a Tcl package vers
 
 The full Tcl package name of each app is *::tclapp::mycompany::myapp*
 
-This mechanism provides the ability to have an app that depends on another app. For example, if *mycompany::myapp* depends on Xilinx's *designutils* app, it can make sure that the app is available by adding the following line inside the scripts:
+This mechanism provides the ability to have an app that depends on another app. For example, if *mycompany::myapp* depends on Xilinx's *designutils* app, then *myapp* can make sure that the *designutils* app is available by adding the following line inside the scripts:
 
     package require ::tclapp::xilinx::designutils
 
-A package version number can also be provided, such as:
+A minimum package version number can also be provided, such as:
 
     package require ::tclapp::xilinx::designutils 1.0
 
-Vivado also provides an embedded Tcl package (named *Vivado*) with a version. Currently, the package version is 2013.1 which is different from the Vivado tool version.
+Vivado also provides an embedded Tcl package (named *Vivado*) with a version. Currently, the package version is 2013.1 which is actually different from the Vivado tool version.
 
 For example, if an app will only work with the Vivado package version 2013.1 or newer, you can place the following in the app:
 
