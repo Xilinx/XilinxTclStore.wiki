@@ -2,7 +2,7 @@
 
 Make sure you are set up as a normal contributor (name/email/proxy config settings)
 
-To avoid confusion and prevent corruption of your working area, it is recommended to perform the following steps in an empty directory. The directory can be deleted once the pull request has been tested.
+To prevent corruption of your working area, it is recommended to perform the following steps inside an empty directory. The directory can be deleted once the pull request has been tested.
 
 1. Create a repository by cloning XilinxTclStore into a temporary directory.
   ```bash
@@ -51,3 +51,7 @@ To avoid confusion and prevent corruption of your working area, it is recommende
   ```bash
   vivado% source <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/test/test.tcl
   ```
+
+10- Remove temporary directory for cleanup
+
+11- If no issue has been discovered in the pull request, go to GitHub and add a comment to the Gate Keeper that the merge can be performed. If there was any issue with the code inside the pull request, the pull request must be rejected with a comment explaining the issue. It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.

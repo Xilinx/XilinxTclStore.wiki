@@ -41,7 +41,7 @@ tclstore@xilinx.com
 
 ## For the App Owner
 
-[How to test the pull request before requesting the merge](Gatekeeper-Testing-Pull-Request)
+[How to test the pull request before requesting the merge](Appowner-Testing-Pull-Request)
 
 ------------------------------
 
