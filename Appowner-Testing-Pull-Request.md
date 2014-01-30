@@ -26,12 +26,11 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
 4. Verify that there was no merge conflict. Any conflict must be resolve before proceeding.
 
-5. Now that the code from the pull request has been merge, it must be tested:
+5. Now that the code from the pull request has been merged, it must be tested:
+  - The Vivado linter must be run on the app scripts
+  - The app test suite must be run to verify that the code does not break the regression tests
 
-  - The Vivado linter must be run on the modified scripts
-  - The app(s) test suite(s) must be run
-
-6. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged
+6. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged:
   ```bash
   setenv XILINX_TCLAPP_REPO <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore
   vivado -nojournal -nolog
@@ -47,11 +46,11 @@ To prevent corruption of your working area, it is recommended to perform the fol
   vivado% foreach file [glob <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/*.tcl] { source -notrace $file }
   ```
 
-9- Run the test suite under Linux
+9- Run the app test suite
   ```bash
   vivado% source <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/test/test.tcl
   ```
 
-10- Remove temporary directory for cleanup
+10- Remove the temporary directory where the Xilinx repo has been checked out
 
-11- If no issue has been discovered in the pull request, go to GitHub and add a comment to the Gate Keeper that the merge can be performed. If there was any issue with the code inside the pull request, the pull request must be rejected with a comment explaining the issue. It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
+11- If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
