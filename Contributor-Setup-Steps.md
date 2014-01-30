@@ -3,15 +3,15 @@
 The contributor must follow the following steps to setup the GitHub account and prepare the local repository.
 
 1. Get a github account \<USER\> and download and install git on your machine (GitHub for Windows)
-2. Ask for permission to XilinxTclStore repository by sending e-mail to tclstore@xilinx.com
+2. Ask for permission to XilinxTclStore repository by sending e-mail to tclstore@xilinx.com . The permission is needed to be able to send push requests to the Gate Keepers.
 3. Sign on to github.com
-4. Switch to Xilinx at upper left side by your account name \<USER\>
+4. Switch to Xilinx at upper left side by your account name \<USER\> 
 5. Click Xilinx/XilinxTclStore under Repositories
 
    Press "Fork"(upper right hand side) and create fork of XilinxTclStore to your account
    
    https://help.github.com/articles/fork-a-repo
-6. Switch to a shell on your machine (we recommend GitShell for windows)
+6. Switch to a shell on your machine (we recommend GitShell for Windows)
 
 ## Setting Up the Proxy
 
@@ -51,7 +51,7 @@ git config --global USER.email your_email@your_company.com
 
   You will need to enter your github password when prompted.
 
-  Now you have cloned the repo directories under "\<WORKING_DIR\>/XilinxTclStore"
+  Now you have cloned the repo directories under *\<WORKING_DIR\>/XilinxTclStore*
 
   cd \<WORKING_DIR\>/XilinxTclStore
   ```bash

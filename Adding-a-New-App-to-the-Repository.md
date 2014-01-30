@@ -5,7 +5,7 @@ The expectation is that you have already cloned a local repo and developed code 
 
 ### Let Vivado know where your cloned Tcl repository is located
 
-Before you start Vivado, there is an environment variable to change the location of the default repository.  YOu need to change this to your local working directory to test the app and generate some needed files.  Set XILINX_TCLAPP_REPO to the location of your cloned repository.  NOTE - this environment variable will be replaced with a Tcl param in 2014.1, but for now (2013.4) you will need to use an env variable.
+Before you start Vivado, there is an environment variable to change the location of the default repository.  You need to change this to your local working directory to test the app and generate some needed files.  Set XILINX_TCLAPP_REPO to the location of your cloned repository.  NOTE - this environment variable will be replaced with a Tcl param in 2014.1, but for now (2013.4) you will need to use an env variable.
 ```bash
 export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
 ```
@@ -87,7 +87,7 @@ You need to make sure of a couple things:
 1. You must have all procs in namespaces, for example:
 ```tcl
 # tclapp/mycompany/myapp/myfile.tcl
-proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 ,}} {
+proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 default_value}} {
     ...
 }
 ```
@@ -100,7 +100,7 @@ namespace eval ::tclapp::mycompany::myapp {
     # Export procs that should be allowed to import into other namespaces
     namespace export myproc1
 }
-proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 ,}} {
+proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 default_value}} {
     ...
 }
 ```
@@ -113,14 +113,13 @@ namespace eval ::tclapp::mycompany::myapp {
     # Export procs that should be allowed to import into other namespaces
     namespace export myproc1
 }
-proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 ,}} {
+proc ::tclapp::mycompany::myapp::myproc1 {arg1 {optional1 default_value}} {
 
     # Summary: A one line summary of what this proc does
 
     # Argument Usage:
-    # -arg1 <arg> : A one line summary of this argument which takes a value indicated by <arg>.
-    # [-optional1 <arg> = <opt1_default>] : A one line summary of an optional argument that takes a value and which has a default
-    # [-optional2] : A one line summary of an optional arg that does not take a value (aka a flag)
+    # arg1 : A one line summary of this argument which takes a value indicated by <arg>.
+    # [optional1 = default_value] : A one line summary of an optional argument that takes a value and which has a default
 
     # Return Value:
     # TCL_OK is returned with result set to a string
@@ -259,24 +258,39 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
   ```
 
-### Setting up a per repository User Name and Email
-
-```bash
-cd ~/XilinxTclStore
-git config USER.name “johnd”
-git config USER.email “johnd@mycompany.com”
-```
-
-
 ### Commit Changes
 
-Make sure you commit your \<USER\> branch.
+Make sure you commit the *master* branch to your GitHub repository
 
-```bash
-cd ~/XilinxTclStore
-git checkout myorg-johnd
-git add .
-git status
-git commit -m "created myapp for mycompany"
-git push origin mycompany
-```
+  ```bash
+  cd ~/XilinxTclStore
+  git checkout master
+  git status
+  git add .
+  git status
+  git commit -m "created myapp for mycompany"
+  git push origin mycompany
+  ```
+
+  Note:
+
+  The list of files to be included with the commit is done with the *git add* command. Either an explicit list of files can be provided:
+  
+  ```bash
+  git add file1 file2 file3
+  git add file4
+  ```
+
+  Or all the files that have changed:
+  
+  ```bash
+  git add .
+  ```
+  
+
+### Now that the app and code change has been pushed to your GitHub repository, you can open a browser and log in your GitHub account. From there, send a *pull request*
+
+Make sure that your *master* branch is selected before sending the *pull request*
+
+[[/images/GitHubGUI-Send-Pull-Request.png|align=center|width=1290px|alt=Figure 1 - Submitting a Pull Request]]
+
