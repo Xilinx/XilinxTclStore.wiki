@@ -14,13 +14,15 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
 2. Enter the repository that has been just checked out
   ```bash
-  cd cd XilinxTclStore
+  cd XilinxTclStore
   ```
 
 3. Merge the pull request. This step is based on the pull request number that is unique and incremental for each pull request.
   ```bash
   git pull origin refs/pull/<pull_request_number>/head
+  ```
   For example, if the pull request number is 173:
+  ```bash
   git pull origin refs/pull/173/head
   ```
 
