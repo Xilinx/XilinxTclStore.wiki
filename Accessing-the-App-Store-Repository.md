@@ -21,21 +21,21 @@ Once the app has been installed, the list Tcl procs available from the app is re
 
 Once an app has been installed, all the procs that belong to this app can be accessed in two different ways:
 
-1. From the *::xilinx* namespace. When Vivado starts, an entry point (a wrapper) is automatically created for all the procs of all the installed apps under the *::xilinx* namespace.
-2. From the app namespace *::tclapp::xilinx::mycompany::myapp* where the proc has been defined.
+1. From the *::xilinx::myapp* namespace. When Vivado starts, an entry point (a wrapper) is automatically created for all the procs of all the installed apps under the *::xilinx::myapp* namespace.
+2. From the app namespace *::tclapp::mycompany::myapp* where the proc has been defined.
 
 For example, once *designutils* has been installed, the proc *report_parts* can be accessed as illustrated below:
 
 ```tcl
-vivado> ::xilinx::report_parts
+vivado> ::xilinx::designutils::report_parts
 vivado> ::tclapp::xilinx::designutils::report_parts
 ```
 
 The advantage of calling the proc from the *::xilinx* namespace is that the wrapper that is automatically created supports number of default command line arguments such as -help, -verbose and -quiet
 
 ```tcl
-vivado> ::xilinx::report_parts -help
-xilinx::report_parts
+vivado> ::xilinx::designutils::report_parts -help
+xilinx::designutils::report_parts
 
 Description: 
 (User-written application)
@@ -43,7 +43,7 @@ report all the available parts that match a pattern
 
 
 Syntax: 
-xilinx::report_parts  [-quiet] [-verbose] [<pattern>]
+xilinx::designutils::report_parts  [-quiet] [-verbose] [<pattern>]
 
 Returns: 
 0
