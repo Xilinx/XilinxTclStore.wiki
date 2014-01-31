@@ -258,6 +258,43 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
   ```
 
+4. Add a regression test suite to the app
+
+  A regression suite for the app must be created to ensure the healthness of the code and to make sure that the code works as expected.
+  
+  The location for the test suite is under the directory *test* of the app:
+
+  ```bash
+  <WORKING_DIR>/tclapp/mycompany/myapp/test
+  ```
+
+  The test suite must concist of a minimum a test.tcl script that should test the code of the app. Multiple test scripts can be chained inside test.tcl if this is desired.
+
+  ```tcl
+  source <WORKING_DIR>/tclapp/mycompany/myapp/test/test.tcl
+  ```
+
+  For example, if the test for the app concists in 3 different test scripts, the test suite could be structured such as:
+
+  ```bash
+  <WORKING_DIR>/tclapp/mycompany/myapp/test
+  <WORKING_DIR>/tclapp/mycompany/myapp/test/test.tcl
+  <WORKING_DIR>/tclapp/mycompany/myapp/test/test1.tcl
+  <WORKING_DIR>/tclapp/mycompany/myapp/test/test2.tcl
+  <WORKING_DIR>/tclapp/mycompany/myapp/test/test3.tcl
+  ```
+
+  With the script test.tcl sourcing test1.tcl, test2.tcl and test3.tcl
+
+5. Run the regression suite
+
+  The contributor is expected to run the regression suite before sending a pull request.
+
+  ```tcl
+  source <WORKING_DIR>/tclapp/mycompany/myapp/test/test.tcl
+  ```
+
+
 ### Commit Changes
 
 Make sure you commit the *master* branch to your GitHub repository
@@ -288,9 +325,15 @@ Make sure you commit the *master* branch to your GitHub repository
   ```
   
 
-### Now that the app and code change has been pushed to your GitHub repository, you can open a browser and log in your GitHub account. From there, send a *pull request*
+### Notify Xilinx by sending a pull request
+
+Now that the app and code change have been pushed to your GitHub repository, you can open a browser and log in your GitHub account. From there, send a *pull request*
 
 Make sure that your *master* branch is selected before sending the *pull request*
+
+**Note: Be careful as the pull request will include any code change from the Xilinx repository. Make sure that you push into your user GitHub repository only the code you want to be included in the pull request.**
+
+**Note: It is recommended to only send a pull request for one app at a time. Any pull request that result in involving multiple apps will need to be approved by all the app owners before the pull reqauest could be merge inside Xilinx repo.**
 
 [[/images/GitHubGUI-Send-Pull-Request.png|align=center|width=1290px|alt=Figure 1 - Submitting a Pull Request]]
 
