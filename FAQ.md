@@ -14,7 +14,7 @@
 
 4. Who are the Xilinx Gate Keepers?
 
-  The Gate Keepers are Greg Daughtry (daughtry@xilinx.com) and David Pefourque (dpefour@xilinx.com).
+  The Gate Keepers are Greg Daughtry (daughtry@xilinx.com), David Pefourque (dpefour@xilinx.com) and Raj Klair (rvklair@xilinx.com).
 
 5. Who are the app owners?
   
@@ -23,6 +23,7 @@
   | designUtils  | Xilinx      | David Pefourque (dpefour@xilinx.com) |
   | diff         | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | projUtils    | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
+  | simUtils     | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | tk_tunnel    | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | myapp        | mycompany   | David Pefourque (dpefour@xilinx.com) |
 
