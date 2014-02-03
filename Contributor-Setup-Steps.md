@@ -60,7 +60,7 @@ git config --global USER.email your_email@your_company.com
 
 2. Set up remote to point to the Xilinx master repo if this has not been done yet.  This is required to be able to sync the local repo with the Xilinx master repo
   ```bash
-  git remote add upstream https://github.com/Xilinx/XilinxTclStore.git
+  git remote add upstream https://<USER>@github.com/Xilinx/XilinxTclStore.git
   ```
 
 3. Check out the entire master branch (you can also check out individual files by passing the specific file name).  Below is the command for checking out the entire default *master* branch.
