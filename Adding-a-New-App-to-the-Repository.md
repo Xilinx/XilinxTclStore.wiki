@@ -234,15 +234,19 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   When the env variable is set, Vivado automatically adds the location of the repository to the
   auto_load path in Tcl.
 
-2. Start testing
+2. Testing the app outside of the Tcl App Store environment
 
   Require the package that was provided by the app
 
   ```tcl
   vivado% package require ::tclapp::mycompany::myapp
   ```
+  
+  If Vivado fails to retreive the package then there must some error(s) with the Tcl package provider script.
+  
+  Once the package can be successfully required, the procs can be tested. The namespace where the procs are located is ::tclapp::myconpany::myapp
 
-  Optionally import an exported proc
+  Optionally import the exported procs
 
   ```tcl
   namespace import ::tclapp::mycompany::myapp::*
@@ -250,7 +254,33 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   ...
   ```
 
-3. Check that the script can be sourced
+3. Testing the app inside of the Tcl App Store environment
+
+  Once the code of an app has been tested as a standalone Tcl package, the next step is to check the integration of the app inside the Tcl App Store.
+  
+  Make sure that GIT Access is turned off. Otherwise the Tcl App Store will not use the catalog from the local XilinxTclStore repository.
+
+  ```tcl
+  set_param tclapp.enableGitAccess 0 
+  ```
+  
+  If the local repository has not been specified with the environment variable XILINX_TCLAPP_REPO, the location of the local repo should be set through the following parameter. If the XILINX_TCLAPP_REPO has already been specified before starting Vivado, then this step can be skipped.
+  
+  ```tcl
+  set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
+  ```
+
+  The app can be loaded from the command line with the following ::tclapp::load_app command:
+  
+  ```tcl
+  tclapp::load_app <app> -namespace <company::app>
+  For example:
+  tclapp::load_app myapp -namespace mycompany::myapp
+  Another example:
+  tclapp::load_app designutils -namespace xilinx::designutils
+  ```
+
+4. Check that the script can be sourced
 
   Any error that would come at the time the script is sourced would prevent the entire app from being loaded.
 
@@ -258,7 +288,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
   ```
 
-4. Add a regression test suite to the app
+5. Add a regression test suite to the app
 
   A regression suite for the app must be created to ensure the healthness of the code and to make sure that the code works as expected.
   
@@ -286,7 +316,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
   With the script test.tcl sourcing test1.tcl, test2.tcl and test3.tcl
 
-5. Run the regression suite
+6. Run the regression suite
 
   The contributor is expected to run the regression suite before sending a pull request.
 
