@@ -186,7 +186,7 @@ Any additional categories are up to you as the app developer.
 To create neccessary tcl index and package files, invoke Vivado (without creating log and journal files).  The instructions below will run commands to create these necessary files in the current directory.
 
 ```bash
-cd ~/XilinxTclStore/tclapp/mycompany/myapp
+cd <WORKING_DIR>/XilinxTclStore/tclapp/mycompany/myapp
 vivado -mode tcl -nolog -nojournal
 ```
 
@@ -300,7 +300,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 Make sure you commit the *master* branch to your GitHub repository
 
   ```bash
-  cd ~/XilinxTclStore
+  cd <WORKING_DIR>/XilinxTclStore
   git checkout master
   git status
   git add .
