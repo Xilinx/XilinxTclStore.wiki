@@ -62,21 +62,23 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
   The list of arguments should be verified as well as the description and return value of each procedure.
 
-9. Run Vivado linter on the app
+9. Open the GUI and check the list of procs displayed under the app. If some of the exported procs are missing, this is most likely due to the catalog XML that has not been rebuilt.
+
+10. Run Vivado linter on the app
   ```bash
   vivado% lint_files [glob <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/*.tcl]
   ```
 
-10. Source all the scripts under the app just to make sure that they don't contain some errors that would prevent the app from installing
+11. Source all the scripts under the app just to make sure that they don't contain some errors that would prevent the app from installing
   ```bash
   vivado% foreach file [glob <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/*.tcl] { source -notrace $file }
   ```
 
-11. Run the app test suite
+12. Run the app test suite
   ```bash
   vivado% source <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/test/test.tcl
   ```
 
-12. Remove the temporary directory where the Xilinx repo has been checked out
+13. Remove the temporary directory where the Xilinx repo has been checked out
 
-13. If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
+14. If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
