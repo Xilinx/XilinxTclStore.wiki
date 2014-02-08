@@ -34,19 +34,35 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
 6. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged:
   ```bash
-  setenv XILINX_TCLAPP_REPO <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore
-  vivado -nojournal -nolog
+  shell% setenv XILINX_TCLAPP_REPO <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore
+  shell% vivado -nojournal -nolog
+  ```
+  Or set the parameter *tclapp.sharedRepoPath* inside Vivado:
+  ```bash
+  shell% vivado -nojournal -nolog
+  vivado% set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
   ```
 
 7. If the app is not already loaded, it can be loaded (i.e installed) from the command line with the ::tclapp::load_app command
 
+  Make sure that GIT Access is turned off. Otherwise the Tcl App Store will not use the catalog from the local XilinxTclStore repository
+  ```tcl
+  set_param tclapp.enableGitAccess 0 
+  ```
+  If the app is already loaded, you will need to unload the app before. The list of loaded apps can be reported with the ::tclapp::list_apps command:
+  ```tcl
+  ::tclapp::list_apps
+  ::tclapp::unload_app <COMPANY>::<APP>
+  For example:
+  ::tclapp::unload_app xilinx::designutils
+  ```
+  Use the ::tclapp::load_app command to load you app:
   ```tcl
   ::tclapp::load_app -namespace <COMPANY>::<APP> <COMPANY>::<APP>
   For example:
   ::tclapp::load_app -namespace {xilinx::designutils} xilinx::designutils
   ```
-
-  The app can also be installed from the GUI.
+  Note: the app can also be uninstalled/installed from the GUI.
 
 8. Verify that all the expected procs are visible and accessible under the \<COMPANY\>::\<APP\> namespace
 
