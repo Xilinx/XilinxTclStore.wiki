@@ -45,7 +45,7 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
 7. If the app is not already loaded, it can be loaded (i.e installed) from the command line with the ::tclapp::load_app command
 
-  Make sure that GIT Access is turned off. Otherwise the Tcl App Store will not use the catalog from the local XilinxTclStore repository
+  Make sure that GIT Access is turned off. Otherwise the Tcl Store will not use the catalog from the local XilinxTclStore repository
   ```tcl
   set_param tclapp.enableGitAccess 0 
   ```

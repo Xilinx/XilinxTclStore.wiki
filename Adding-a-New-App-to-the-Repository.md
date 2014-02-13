@@ -234,7 +234,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   When the env variable is set, Vivado automatically adds the location of the repository to the
   auto_load path in Tcl.
 
-2. Testing the app outside of the Tcl App Store environment
+2. Testing the app outside of the Tcl Store environment
 
   Require the package that was provided by the app
 
@@ -254,11 +254,11 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   ...
   ```
 
-3. Testing the app inside of the Tcl App Store environment
+3. Testing the app inside of the Tcl Store environment
 
-  Once the code of an app has been tested as a standalone Tcl package, the next step is to check the integration of the app inside the Tcl App Store.
+  Once the code of an app has been tested as a standalone Tcl package, the next step is to check the integration of the app inside the Tcl Store.
   
-  Make sure that GIT Access is turned off. Otherwise the Tcl App Store will not use the catalog from the local XilinxTclStore repository.
+  Make sure that GIT Access is turned off. Otherwise the Tcl Store will not use the catalog from the local XilinxTclStore repository.
 
   ```tcl
   set_param tclapp.enableGitAccess 0 

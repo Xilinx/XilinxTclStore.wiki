@@ -39,4 +39,4 @@
 
 8. How does this stuff work under the hood?
 
-  [Click Here for some background on underlying mechanisms](Tcl-App-Store-Mechanisms)
+  [Click Here for some background on underlying mechanisms](Tcl-Store-Mechanisms)

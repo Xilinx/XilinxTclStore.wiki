@@ -1,10 +1,10 @@
-# Accessing App Store During Beta Program (2013.4)
+# Accessing Xilinx Tcl Store During Beta Program (2013.4)
 During the beta program, this is controlled by the following param:
 
 `set_param gui.enableTclAppStore 1`
 
 # Opening and Browsing the App Repository
-In the menu bar, go choose *Tools->Tcl App Store*
+In the menu bar, go choose *Tools->Xilinx Tcl Store*
 
 # Installing an App
 Choose your app and click on install.  The procs defined in the app are now available on subsequent Vivado sessions.  Procs are pulled to the global namespace and appear like native vivado built in commands.  Tcl commands also show up in the help infrastructure.
@@ -72,7 +72,7 @@ Select the app that you have installed.  In the details section there is a hyper
 [[/images/TclAppStoreGUI-Uninstall.png|align=center|width=1241px|alt=Figure 4 - Uninstall an App]]
 
 # Refreshing the Repository
-Click on the Refresh button in the App Store dialog.  This will query the git repository and refresh the app catalog to get the latest version of each app.
+Click on the Refresh button in the Xilinx Tcl Store dialog.  This will query the git repository and refresh the app catalog to get the latest version of each app.
 
 Refer to *Figure 1* above for the location of the *Refresh* button.
 

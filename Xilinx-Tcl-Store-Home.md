@@ -1,6 +1,6 @@
 # XilinxTclStore
 
-Welcome to the Xilinx Tcl App Store GitHub Repository!
+Welcome to the Xilinx Tcl Store GitHub Repository!
 
 A Tcl app store is an open source repository of Tcl code designed primarily, but not necessarily for use with the Xilinx Vivado Design Suite.  An app is a grouping or collection of one or more Tcl scripts that is published and maintained by an owner.  The app owner acts as a gatekeeper for that code and we only accept contributions for an app from the owner.  In addition, the entire repository is managed by a Xilinx gatekeeper that controls pushes to the public repo.
 
@@ -9,9 +9,9 @@ tclstore@xilinx.com
 
 ------------------------------
 
-## User Access to the Tcl App Store
+## User Access to the Xilinx Tcl Store
 
-[How to use the Tcl App Store](Accessing-the-App-Store-Repository)
+[How to use the Xilinx Tcl Store](Accessing-the-Tcl-Store-Repository)
 
 ------------------------------
 
@@ -35,7 +35,7 @@ tclstore@xilinx.com
 
 ## Workflow between the Contributor, the Gate Keeper and the App Owner
 
-[Workflow for submitting an update to the Tcl App Store](Workflow-Contributor-Gatekeeper-AppOwner)
+[Workflow for submitting an update to the Xilinx Tcl Store](Workflow-Contributor-Gatekeeper-AppOwner)
 
 ------------------------------
 
