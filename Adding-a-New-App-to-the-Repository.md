@@ -273,11 +273,21 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   The app can be loaded from the command line with the following ::tclapp::load_app command:
   
   ```tcl
-  tclapp::load_app <app> -namespace <company::app>
+  tclapp::load_app <company>::<app> -namespace <company>::<app>
   For example:
-  tclapp::load_app myapp -namespace mycompany::myapp
+  tclapp::load_app mycompany::myapp -namespace mycompany::myapp
   Another example:
-  tclapp::load_app designutils -namespace xilinx::designutils
+  tclapp::load_app xilinx::designutils -namespace xilinx::designutils
+  ```
+
+  A symetric command exist to unload the app:
+
+  ```tcl
+  tclapp::unload_app <company>::<app>
+  For example:
+  tclapp::unload_app mycompany::myapp
+  Another example:
+  tclapp::unload_app xilinx::designutils
   ```
 
 4. Check that the script can be sourced
