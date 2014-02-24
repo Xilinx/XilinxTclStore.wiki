@@ -25,6 +25,7 @@
   | projUtils    | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | simUtils     | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | tk_tunnel    | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
+  | junit        | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | myapp        | mycompany   | David Pefourque (dpefour@xilinx.com) |
 
   Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
@@ -40,3 +41,24 @@
 8. How does this stuff work under the hood?
 
   [Click Here for some background on underlying mechanisms](Tcl-Store-Mechanisms)
+
+9. **git push** hangs and return **error: RPC failed; result=56, HTTP code = 0**
+
+  For example:
+
+  ```bash
+  %> git push origin master
+  Counting objects: 403, done.
+  Delta compression using up to 2 threads.
+  Compressing objects: 100% (152/152), done.
+  error: RPC failed; result=56, HTTP code = 0
+  ...
+  ```
+
+  Try to increase the HTTP/HTTPS buffer size:
+
+  ```bash
+  %> git config --global http.postBuffer 524288000
+  %> git config --global https.postBuffer 524288000
+  ```
+
