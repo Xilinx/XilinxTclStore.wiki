@@ -21,6 +21,9 @@ git config --global https.proxy https://proxy:80
 git config --global http.proxy http://proxy:80
 ```
 
+**Note:** 
+  If you are not sure whether a proxy if needed or not, you should first try to clone the Xilinx repository without setting up the proxy. If *git* cannot connect to GitHub.com, then the proxy needs to be setup.
+
 ## Setting up User Name and Email
 
 ```bash
