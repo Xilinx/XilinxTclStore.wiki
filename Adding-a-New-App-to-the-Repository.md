@@ -2,7 +2,7 @@
 The expectation is that you have already cloned a local repo and developed code and are ready to contribute.
 
 --------------------------
-# **_Some commands described in this document have been added to the future Vivado 2014.1 release and might not work with Vivado 2013.4_**
+# **_Some commands described in this document have been added to the upcoming Vivado 2014.1 release and might not work with Vivado 2013.4_**
 --------------------------
 
 ## My First Vivado Tcl App
@@ -342,7 +342,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   The catalog XML can be altered through some Tcl commands. The following example is an illustration of those commands for the above XML:
   
   ```tcl
-  # Load the catalog
+  # Load the catalog. Vivado automatically picks up the catalog that matches the version of the tool being run
   tclapp::load_catalog <WORKING_DIR>/XilinxTclStore
   # Add the full path to the app
   tclapp::add_app_path <WORKING_DIR>/XilinxTclStore/tclapp/xilinx/MyApp
@@ -363,6 +363,8 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   # For example:
   tclapp::save_catalog <WORKING_DIR>/XilinxTclStore/catalog/catalog_2014.1.xml
   ```
+
+  Open the GUI and verify that all the information related to the app are correct.
 
 5. Check that the script can be sourced
 
