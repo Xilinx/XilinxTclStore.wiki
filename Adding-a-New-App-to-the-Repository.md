@@ -1,6 +1,10 @@
 # How to Contribute a New App
 The expectation is that you have already cloned a local repo and developed code and are ready to contribute.
 
+--------------------------
+# **_Some commands described in this document have been added to the future Vivado 2014.1 release and might not work with Vivado 2013.4_**
+--------------------------
+
 ## My First Vivado Tcl App
 
 ### Let Vivado know where your cloned Tcl repository is located
@@ -244,7 +248,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   
   If Vivado fails to retreive the package then there must some error(s) with the Tcl package provider script.
   
-  Once the package can be successfully required, the procs can be tested. The namespace where the procs are located is ::tclapp::myconpany::myapp
+  Once the package can be successfully required, the procs can be tested. The namespace where the procs are located is ::tclapp::mycompany::myapp
 
   Optionally import the exported procs
 
@@ -280,7 +284,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   tclapp::load_app xilinx::designutils -namespace xilinx::designutils
   ```
 
-  A symetric command exist to unload the app:
+  A symetric command exists to unload the app:
 
   ```tcl
   tclapp::unload_app <company>::<app>
@@ -290,7 +294,77 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   tclapp::unload_app xilinx::designutils
   ```
 
-4. Check that the script can be sourced
+  Once the app has been loaded, the procs that have been exported are available under the namespace *\<company\>::\<app\>::\<proc\>*
+  
+  For example:
+
+  ```tcl
+  <company>::<app>::<proc> -help
+  For example:
+  xilinx::designutils::write_template -help
+  ```
+
+4. Update the catalog to make the app available to the GUI
+
+  To speed up the loading of Vivado, the GUI relies on an XML file to build the list of available apps and the list of procs for each app.
+  
+  When a new app or a new proc is added, it is necessary to update the catalog XML file to reflect the changes in the GUI.
+  
+  **Note:** The commands in this section only work from Vivado 2014.1 and upward. For Vivado 2013.4, the catalog XML file must be manually updated.
+
+  **Note:** future versions of Vivado will provide a more automated way to handle the catalog XML file
+
+  The catalog XML for Vivado version \<VERSION\> is located under:  
+
+  ```bash
+  <WORKING_DIR>/XilinxTclStore/catalog/catalog_<VERSION>.xml
+  ```
+  
+  The basic XML structure to be added for an app is:
+
+  ```bash
+    <app>
+      <revision>1.0</revision>
+      <name>MyApp</name>
+      <pkg_require>Vivado 2013.1</pkg_require>
+      <author>Various Contributors</author>
+      <company>xilinx</company>
+      <summary>Various Utilities</summary>
+      <procs>
+        <proc>
+          <name>myproc</name>
+          <summary>A one line summary of what this proc does</summary>
+        </proc>
+      </procs>
+    </app>
+  ```
+  
+  The catalog XML can be altered through some Tcl commands. The following example is an illustration of those commands for the above XML:
+  
+  ```tcl
+  # Load the catalog
+  tclapp::load_catalog <WORKING_DIR>/XilinxTclStore
+  # Add the full path to the app
+  tclapp::add_app_path <WORKING_DIR>/XilinxTclStore/tclapp/xilinx/MyApp
+  # Add some properties to the app
+  tclapp::add_property xilinx::MyApp {company} {xilinx}
+  tclapp::add_property xilinx::MyApp {summary} {Various Utilities}
+  tclapp::add_property xilinx::MyApp {author} {Various Contributors}
+  tclapp::add_property xilinx::MyApp {pkg_require} {Vivado 2013.1}
+  tclapp::add_property xilinx::MyApp {revision} 1.0
+  # Define the proc(s) exported by the app. One call per proc
+  tclapp::add_proc xilinx::MyApp myproc
+  # Add a summary for each proc
+  tclapp::add_proc_property xilinx::MyApp myproc {summary} {A one line summary of what this proc does}
+  # Save the catalog to the directory where Vivado was started
+  tclapp::save_catalog tclstore.xml
+  # Or save the catalog directly under the correct location
+  tclapp::save_catalog <WORKING_DIR>/XilinxTclStore/catalog/catalog_<VERSION>.xml
+  # For example:
+  tclapp::save_catalog <WORKING_DIR>/XilinxTclStore/catalog/catalog_2014.1.xml
+  ```
+
+5. Check that the script can be sourced
 
   Any error that would come at the time the script is sourced would prevent the entire app from being loaded.
 
@@ -298,7 +372,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
   ```
 
-5. Add a regression test suite to the app
+6. Add a regression test suite to the app
 
   A regression suite for the app must be created to ensure the healthness of the code and to make sure that the code works as expected.
   
@@ -326,7 +400,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
   With the script test.tcl sourcing test1.tcl, test2.tcl and test3.tcl
 
-6. Run the regression suite
+7. Run the regression suite
 
   The contributor is expected to run the regression suite before sending a pull request.
 
@@ -376,4 +450,3 @@ Make sure that your *master* branch is selected before sending the *pull request
 **Note: It is recommended to only send a pull request for one app at a time. Any pull request that result in involving multiple apps will need to be approved by all the app owners before the pull reqauest could be merge inside Xilinx repo.**
 
 [[/images/GitHubGUI-Send-Pull-Request.png|align=center|width=1290px|alt=Figure 1 - Submitting a Pull Request]]
-

@@ -34,6 +34,15 @@ git config --global USER.name <USER>  #github USER name
 git config --global USER.email your_email@your_company.com
 ```
 
+## Setting up other configuration parameters
+
+It is recommended to increase the *postBuffer* size to avoid RPC failues when pushing some large updates to GitHub:
+
+```bash
+git config --global http.postBuffer 524288000
+git config --global https.postBuffer 524288000
+```
+
 ## Setting up the Local Repository
 
 1. Clone the repository
