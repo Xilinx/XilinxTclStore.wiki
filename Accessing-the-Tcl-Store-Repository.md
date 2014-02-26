@@ -1,3 +1,8 @@
+# Accessing Xilinx Tcl Store During Beta Program (2013.4)
+During the beta program, the Xilinx Tcl Store is controlled by the following param (2013.4 ONLY):
+
+`set_param gui.enableTclAppStore 1`
+
 # Opening and Browsing the App Repository
 In the menu bar, go choose *Tools->Xilinx Tcl Store*
 
