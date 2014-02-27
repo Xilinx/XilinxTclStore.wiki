@@ -76,6 +76,9 @@ namespace eval ::tclapp::mycompany::myapp {
 package provide ::tclapp::mycompany::myapp 1.0
 ```
 
+Note: In the above example, the initial version of the package is 1.0 although it does not have to be. This is up to the app owner to decide on the package version number.
+
+Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The package version number will need to be incremented for every change made to the app.
 
 ### Customize the App
 
@@ -168,7 +171,9 @@ Here is a more concrete example:
 This example app has one mandatory positional arg, which is the name of a file it will generate. It also has a mandatory
 flag -owner, and an optional arg -date, which has a default value. Assuming this app was called "touch", an example usage might be:
 
-touch /home/joe_USER/myfile -owner root
+```bash
+  touch /home/joe_USER/myfile -owner root
+```
 
 Use of this command would result in the creation of a file named /home/joe_USER/myfile, owned by root, and with
 a file creation date of today.
@@ -284,7 +289,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   tclapp::load_app xilinx::designutils -namespace xilinx::designutils
   ```
 
-  A symetric command exists to unload the app:
+  An equivalent command is available to unload the app:
 
   ```tcl
   tclapp::unload_app <company>::<app>
@@ -374,7 +379,48 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
   ```
 
-6. Add a regression test suite to the app
+6. Add the mandatory copyright/legal document
+
+  For the app to be accepted inside the Xilinx Tcl Store, a copyright/legal document must be added for each app under the following location:
+
+  ```
+  <WORKING_DIR>/XilinxTclStore/tclapp/<company>/<app>/doc/legal.txt
+  ```
+  
+  Without this legal document, an app can not be accepted by the Gatekeepers. The content of the legal.txt file must be:
+
+  ```
+  Copyright (c) 2014, Xilinx
+  All rights reserved.
+  
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+  
+  1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+  
+  2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+  
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  
+  
+  =================================================================================================
+  This file must be included in <app>/doc/legal.txt for all accepted contributions to the Xilinx Tcl Store.
+  All contributors must date and digitally sign once below in order to submit to the Xilinx Tcl Store
+  <YYYYMMDD Date>::<github id>::<Full Name>
+  =================================================================================================
+  <YYYYMMDD Date>::<github id>::<Full Name>
+  ```
+  
+  There must be an entry, *\<YYYYMMDD Date\>::\<github id\>::\<Full Name\>*, per contributor of the app. If all the contributors are from the same company, it is allowed to have a single digital signature for the app owner.
+  
+  The format *\<YYYYMMDD Date\>::\<github id\>::\<Full Name\>* is, for example:
+
+  ```  
+  20140221::dpefour::David Pefourque
+  ```
+  
+  Note: the *\<github id\>* is the GitHub User ID, not the company email or Linux identifier.
+
+7. Add a regression test suite to the app
 
   A regression suite for the app must be created to ensure the healthness of the code and to make sure that the code works as expected.
   
@@ -402,7 +448,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
   With the script test.tcl sourcing test1.tcl, test2.tcl and test3.tcl
 
-7. Run the regression suite
+8. Run the regression suite
 
   The contributor is expected to run the regression suite before sending a pull request.
 
@@ -410,6 +456,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   source <WORKING_DIR>/tclapp/mycompany/myapp/test/test.tcl
   ```
 
+  Note: any temporary file (log, report, ...) created by running the test suite must be removed before commiting the changes.
 
 ### Commit Changes
 
