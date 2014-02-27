@@ -345,18 +345,21 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   ```
   
   The catalog XML can be altered through some Tcl commands. The following example is an illustration of those commands for the above XML:
-  
+
   ```tcl
   # Load the catalog. Vivado automatically picks up the catalog that matches the version of the tool being run
   tclapp::load_catalog <WORKING_DIR>/XilinxTclStore
   # Add the full path to the app
   tclapp::add_app_path <WORKING_DIR>/XilinxTclStore/tclapp/xilinx/MyApp
   # Add some properties to the app
+  tclapp::add_property xilinx::MyApp {name} {MyApp}
+  tclapp::add_property xilinx::MyApp {display} {A Prettier Name for MyApp}
   tclapp::add_property xilinx::MyApp {company} {xilinx}
   tclapp::add_property xilinx::MyApp {summary} {Various Utilities}
   tclapp::add_property xilinx::MyApp {author} {Various Contributors}
   tclapp::add_property xilinx::MyApp {pkg_require} {Vivado 2013.1}
   tclapp::add_property xilinx::MyApp {revision} 1.0
+  tclapp::add_property xilinx::MyApp {revision_history} {Initial Version}
   # Define the proc(s) exported by the app. One call per proc
   tclapp::add_proc xilinx::MyApp myproc
   # Add a summary for each proc
@@ -370,6 +373,19 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   ```
 
   Open the GUI and verify that all the information related to the app are correct.
+  
+  The properties for the app are defined as below:
+  
+  | Property Name    | Purpose                                           |
+  | ---------------- | ------------------------------------------------- |
+  | name             | Directory name for the app under XilinxTclStore/\<company\> |
+  | display          | Display name for the app inside the GUI. If not defined then the GUI shows the default app name |
+  | company          | Directory name for the company under XilinxTclStore |
+  | summay           | Few lines summary to explain the purpose of the app |
+  | author           | Name of the app owner                             |
+  | pkg_require      | Dependency on Vivado package version              |
+  | revision         | Revision number of the app                        |
+  | revision_history | Notes of the last changes made to the app         |
 
 5. Check that the script can be sourced
 
