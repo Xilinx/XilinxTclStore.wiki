@@ -62,3 +62,24 @@
   %> git config --global https.postBuffer 524288000
   ```
 
+10. The catalog refresh under Windows does not seem to work
+
+  Some Windows plateforms seem to require more time to connect to GIT and refresh the catalog. It is possible to
+  increase the timeout amount through the following parameter:
+
+  ```tcl
+  set_param tclapp.gitTimeOut <timeout_in_seconds>
+  # For example:
+  set_param tclapp.gitTimeOut 25
+  # Or
+  set_param tclapp.gitTimeOut 50
+  # Or more if necessary
+  ```
+
+11. How to delete the forked repository under GitHub?
+
+  The forked repository can be deleted under GitHub through the *Settings* page. You will need to browse your forked repository
+  and the link to the *Settings* will be on the right hand side. The button to delete the repository is located at the very
+  bottom of the settings page.
+  
+  Note: Once you forked repository has been deleted, you can go back to the Xilinx Tcl Store repository and re-fork the repository.
