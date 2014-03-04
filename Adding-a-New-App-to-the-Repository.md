@@ -381,6 +381,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   | name             | Directory name for the app under XilinxTclStore/\<company\> |
   | display          | Display name for the app inside the GUI. If not defined then the GUI shows the default app name |
   | company          | Directory name for the company under XilinxTclStore |
+  | company_display  | Display name for the company, allow capitalization and spaces |
   | summay           | Few lines summary to explain the purpose of the app |
   | author           | Name of the app owner                             |
   | pkg_require      | Dependency on Vivado package version              |
