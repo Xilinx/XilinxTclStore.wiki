@@ -1,22 +1,31 @@
 # Frequently Asked Questions
 
-1. How do I request permission to add a new script to an existing app?
+1. What is the licensing model for the Xilinx Tcl Store?
+
+  The Xilinx Tcl Store is under the Open Source BSD 2 license ([BSD 2-Clause License ](http://opensource.org/licenses/BSD-2-Clause)). The Tcl Store
+  hosts some open source code developed and supported by the users.
+  
+  Any user can copy and modify the files under the Tcl Store. To contribute to the Tcl Store, whether this is to submit a new app, to add a new proc an an existing
+  app or to modify an exising code, the user must digitally sign the ./doc/legal.txt file under the applicable app directory. Without this digital signature, the
+  gatekeepers cannot merge the code from the contributor to the Xilinx Tcl Store.
+
+2. How do I request permission to add a new script to an existing app?
 
   To add a new script to an existing app, the contributor should get the permission from the App Owner. If the App Owner does not think that the script fit the app objectives, the contributor can also add the script to a different app or create a new app.
 
-2. How do I request the permission to add a new app?
+3. How do I request the permission to add a new app?
 
   The contributor should get permission to create a new app from the Xilinx Gate Keepers.
 
-3. How do I get permission to add a new company name to the repository?
+4. How do I get permission to add a new company name to the repository?
 
   The contributor should get the permission to create a new company name from the Xilinx Gate Keepers.
 
-4. Who are the Xilinx Gate Keepers?
+5. Who are the Xilinx Gate Keepers?
 
   The Gate Keepers are Greg Daughtry (daughtry@xilinx.com), David Pefourque (dpefour@xilinx.com) and Raj Klair (rvklair@xilinx.com).
 
-5. Who are the app owners?
+6. Who are the app owners?
   
   | App Name      | Company/User  | Owner  |
   | ------------- |:-------------:| ------:|
@@ -30,19 +39,19 @@
 
   Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
 
-6. Who do I contact for a bug report or an enhancement request?
+7. Who do I contact for a bug report or an enhancement request?
 
   For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contribution (pull) access for the app - you can also issue a pull request from git.  For infrastructure enhancements, please contact tclstore@xilinx.com.
 
-7. Do apps have versions?  How does it work?
+8. Do apps have versions?  How does it work?
 
   Yes.  [Click Here for Version Explanation](App-Versions)
 
-8. How does this stuff work under the hood?
+9. How does this stuff work under the hood?
 
   [Click Here for some background on underlying mechanisms](Tcl-Store-Mechanisms)
 
-9. **git push** hangs and return **error: RPC failed; result=56, HTTP code = 0**
+10. **git push** hangs and return **error: RPC failed; result=56, HTTP code = 0**
 
   For example:
 
@@ -62,7 +71,7 @@
   %> git config --global https.postBuffer 524288000
   ```
 
-10. The catalog refresh under Windows does not seem to work
+11. The catalog refresh under Windows does not seem to work
 
   Some Windows plateforms seem to require more time to connect to GIT and refresh the catalog. It is possible to
   increase the timeout amount through the following parameter:
@@ -76,7 +85,7 @@
   # Or more if necessary
   ```
 
-11. How to delete the forked repository under GitHub?
+12. How to delete the forked repository under GitHub?
 
   The forked repository can be deleted under GitHub through the *Settings* page. You will need to browse your forked repository
   and the link to the *Settings* will be on the right hand side. The button to delete the repository is located at the very
