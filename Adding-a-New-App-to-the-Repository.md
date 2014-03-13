@@ -414,6 +414,17 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   | revision         | Revision number of the app                        |
   | revision_history | Notes of the last changes made to the app         |
 
+  Note: if not specified, the property *display* is replaced in the GUI by the property *name*
+
+  Note: if not specified, the property *company_display* is replaced in the GUI by the property *company*
+  
+  Note: some properties such as *author* and *company* are hidden in the GUI when they are not specified or have an empty content
+
+  The screenshot below illustrates the location where the properties are used in the GUI. The *company* and *author* properties have not been specified and are therefore not displayed.
+ 
+  [[/images/TclAppStoreGUI-Properties.png|align=center|width=961px|alt=Properties in the GUI]]
+
+
 5. Check that the script can be sourced
 
   Any error that would come at the time the script is sourced would prevent the entire app from being loaded.
