@@ -15,11 +15,15 @@ A minimum package version number can also be provided, such as:
 
     package require ::tclapp::xilinx::designutils 1.0
 
-Vivado also provides an embedded Tcl package (named *Vivado*) with a version. Currently, the package version is 2013.1 which is actually different from the Vivado tool version.
+Vivado also provides an embedded Tcl package (named *Vivado*) with a version. Currently, the *Vivado* package version is 1.2014.1 for Vivado tool version 2014.1 and will be updated at each release to follow the Vivado release number.
 
-For example, if an app will only work with the Vivado package version 2013.1 or newer, you can place the following in the app:
+For example, if an app will only work with the Vivado release 2014.1 or newer, you can place the following in the app:
 
-    package require Vivado 2013.1
+    package require Vivado 1.2014.1
+
+Note: From Vivado 2014.1, the Vivado Tcl package provided by Vivado tool starts with a *1.*. This is to comply with Tcl language regarding the major release number rule for packages.
+
+**Note: for beta customers developing on Vivado 2013.4, the package to require is 2013.1**
 
 If a script will not work with older versions of Tcl, one may place the following in the app:
 

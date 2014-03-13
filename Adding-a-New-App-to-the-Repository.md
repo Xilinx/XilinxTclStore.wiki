@@ -383,7 +383,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   tclapp::add_property xilinx::MyApp {company} {xilinx}
   tclapp::add_property xilinx::MyApp {summary} {Various Utilities}
   tclapp::add_property xilinx::MyApp {author} {Various Contributors}
-  tclapp::add_property xilinx::MyApp {pkg_require} {Vivado 2013.1}
+  tclapp::add_property xilinx::MyApp {pkg_require} {Vivado 2014.1}
   tclapp::add_property xilinx::MyApp {revision} 1.0
   tclapp::add_property xilinx::MyApp {revision_history} {Initial Version}
   # Define the proc(s) exported by the app. One call per proc
