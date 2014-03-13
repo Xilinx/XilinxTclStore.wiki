@@ -381,6 +381,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   tclapp::add_property xilinx::MyApp {name} {MyApp}
   tclapp::add_property xilinx::MyApp {display} {A Prettier Name for MyApp}
   tclapp::add_property xilinx::MyApp {company} {xilinx}
+  tclapp::add_property xilinx::MyApp {company_display} {Xilinx, Inc.}
   tclapp::add_property xilinx::MyApp {summary} {Various Utilities}
   tclapp::add_property xilinx::MyApp {author} {Various Contributors}
   tclapp::add_property xilinx::MyApp {pkg_require} {Vivado 2014.1}
