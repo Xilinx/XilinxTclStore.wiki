@@ -43,24 +43,17 @@ To prevent corruption of your working area, it is recommended to perform the fol
   vivado% set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
   ```
 
-7. If the app is not already loaded, it can be loaded (i.e installed) from the command line with the ::tclapp::load_app command
+7. If the app is not already installed, it can be installed from the command line with the *::tclapp::install* command
 
   Make sure that GIT Access is turned off. Otherwise the Tcl Store will not use the catalog from the local XilinxTclStore repository
   ```tcl
   set_param tclapp.enableGitAccess 0 
   ```
-  If the app is already loaded, you will need to unload the app before. The list of loaded apps can be reported with the ::tclapp::list_apps command:
+  Use the *::tclapp::install* command to install your app. If the app is already installed, the command will un-install the app first before re-installing it:
   ```tcl
-  ::tclapp::list_apps
-  ::tclapp::unload_app <COMPANY>::<APP>
+  ::tclapp::install <COMPANY>::<APP>
   For example:
-  ::tclapp::unload_app xilinx::designutils
-  ```
-  Use the ::tclapp::load_app command to load you app:
-  ```tcl
-  ::tclapp::load_app -namespace <COMPANY>::<APP> <COMPANY>::<APP>
-  For example:
-  ::tclapp::load_app -namespace {xilinx::designutils} xilinx::designutils
+  ::tclapp::install xilinx::designutils
   ```
   Note: the app can also be uninstalled/installed from the GUI.
 

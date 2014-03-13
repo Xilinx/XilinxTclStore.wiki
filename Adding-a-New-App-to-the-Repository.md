@@ -26,7 +26,21 @@ The location of the Tcl app repository can also be specified from within Vivado 
 set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
 ```
 
-Once the parameter has been changed, it is necessary to uninstall and re-install an app to reflect the changes and have the app loaded from the new Tcl repository.
+Once this parameter has been changed, it is necessary to update or to uninstall/re-install the app to reflect the changes and have the app loaded from the new Tcl repository.
+
+```tcl
+# To update app <APPNAME>, i.e. designutils
+tclapp::update <APPNAME>
+# or
+tclapp::update <COMPANY>::<APPNAME>
+
+# To uninstall/reinstall app <APPNAME>, i.e. designutils
+tclapp::uninstall <APPNAME>
+tclapp::install <APPNAME>
+# or
+tclapp::uninstall <COMPANY>::<APPNAME>
+tclapp::install <COMPANY>::<APPNAME>
+```
 
 Note: it is recommended to use an absolute path for the repository
 
@@ -279,27 +293,37 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
   ```
 
-  The app can be loaded from the command line with the following ::tclapp::load_app command:
+  The app can be installed from the command line with the following *::tclapp::install* command:
   
   ```tcl
-  tclapp::load_app <company>::<app> -namespace <company>::<app>
+  tclapp::install <company>::<app>
   For example:
-  tclapp::load_app mycompany::myapp -namespace mycompany::myapp
+  tclapp::install mycompany::myapp
   Another example:
-  tclapp::load_app xilinx::designutils -namespace xilinx::designutils
+  tclapp::install xilinx::designutils
   ```
 
-  An equivalent command is available to unload the app:
+  An equivalent command is available to uninstall the app:
 
   ```tcl
-  tclapp::unload_app <company>::<app>
+  tclapp::uninstall <company>::<app>
   For example:
-  tclapp::unload_app mycompany::myapp
+  tclapp::uninstall mycompany::myapp
   Another example:
-  tclapp::unload_app xilinx::designutils
+  tclapp::uninstall xilinx::designutils
   ```
 
-  Once the app has been loaded, the procs that have been exported are available under the namespace *\<company\>::\<app\>::\<proc\>*
+  To update an app that is already installed, use the *tclapp::update* command. The command reproduce the *Update* button in the GUI: the app is first un-installed and then re-installed.
+
+  ```tcl
+  tclapp::update <company>::<app>
+  For example:
+  tclapp::update mycompany::myapp
+  Another example:
+  tclapp::update xilinx::designutils
+  ```
+
+  Once the app has been installed, the procs that have been exported are available under the namespace *\<company\>::\<app\>::\<proc\>*
   
   For example:
 
@@ -308,6 +332,8 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   For example:
   xilinx::designutils::write_template -help
   ```
+  
+  Note: if an app is already installed, using *tclapp::update* or *tclapp::install* result in both case in the app being un-installed first before being re-installed.
 
 4. Update the catalog to make the app available to the GUI
 
