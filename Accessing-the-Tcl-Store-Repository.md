@@ -11,11 +11,11 @@ Choose your app and click on install.  The procs defined in the app are now avai
 
 The following screenshot highlight the steps. It is recommended to refresh the catalog (*Refresh* button) to make sure that the last version of the app is installed.
 
-[[/images/TclAppStoreGUI-Install.png|align=center|width=1241px|alt=Figure 1 - Install an App]]
+[[/images/TclAppStoreGUI-Install2.png|align=center|width=1241px|alt=Figure 1 - Install an App]]
 
 Once the app has been installed, the list Tcl procs available from the app is reported along with a one-line summary.
 
-[[/images/TclAppStoreGUI-ListProcs.png|align=center|width=1241px|alt=Figure 2 - Available Tcl Procs]]
+[[/images/TclAppStoreGUI-ListProcs2.png|align=center|width=1241px|alt=Figure 2 - Available Tcl Procs]]
 
 # Accessing the Tcl procs from an Installed App
 
@@ -69,7 +69,7 @@ If after refreshing the catalog a new version of an app is available, the app ca
 # Uninstalling an App
 Select the app that you have installed.  In the details section there is a hyperlink to uninstall.  Once you have uninstalled, the procs are no longer available at the Tcl command line.
 
-[[/images/TclAppStoreGUI-Uninstall.png|align=center|width=1241px|alt=Figure 4 - Uninstall an App]]
+[[/images/TclAppStoreGUI-Uninstall2.png|align=center|width=1241px|alt=Figure 4 - Uninstall an App]]
 
 # Refreshing the Repository
 Click on the Refresh button in the Xilinx Tcl Store dialog.  This will query the git repository and refresh the app catalog to get the latest version of each app.
