@@ -221,6 +221,7 @@ Vivado% auto_mkindex .
 Vivado% exit
 ```
 
+**Note: it is recommended for Vivado 2014.1 to edit the file tclIndex and remove any reference to procs that are not user command but just helper procs. Commenting out the line won't be enough and the lines related lines should be removed from the file. The reason is that the catalog generation flow is using tclIndex to extract the list of procs to be exported for the GUI. Helper procs should not be visible in the GUI and therefore should be removed from tclIndex. Next versions of Vivado will better handle the catalog generation flow.**
 
 ### Running the Linter
 
