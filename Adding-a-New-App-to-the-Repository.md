@@ -437,16 +437,18 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
 6. Add the mandatory copyright/legal document
 
-  For the app to be accepted inside the Xilinx Tcl Store, a copyright/legal document must be added for each app under the following location:
+  To be accepted inside the Xilinx Tcl Store, each app must include a copyright/legal document under the following location:
 
   ```
   <WORKING_DIR>/XilinxTclStore/tclapp/<company>/<app>/doc/legal.txt
   ```
+
+  Refer to the Open Source BSD 2 license ([BSD 2-Clause License ](http://opensource.org/licenses/BSD-2-Clause)) for further information.
   
   Without this legal document, an app can not be accepted by the Gatekeepers. The content of the legal.txt file must be:
 
   ```
-  Copyright (c) 2014, Xilinx
+  Copyright (c) 2014, <Company Name>
   All rights reserved.
   
   Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
@@ -466,7 +468,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   <YYYYMMDD Date>::<github id>::<Full Name>
   ```
   
-  There must be an entry, *\<YYYYMMDD Date\>::\<github id\>::\<Full Name\>*, per contributor of the app. If all the contributors are from the same company, it is allowed to have a single digital signature for the app owner.
+  The company name must be on the first line of the document and there must be an entry, *\<YYYYMMDD Date\>::\<github id\>::\<Full Name\>*, per contributor of the app. If all the contributors are from the same company, it is allowed to have a single digital signature for the app owner.
   
   The format *\<YYYYMMDD Date\>::\<github id\>::\<Full Name\>* is, for example:
 
