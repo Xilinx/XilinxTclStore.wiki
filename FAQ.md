@@ -7,7 +7,12 @@
   
   Any user can copy and modify the files under the Tcl Store. To contribute to the Tcl Store, whether this is to submit a new app, to add a new proc an an existing
   app or to modify an exising code, the user must digitally sign the ./doc/legal.txt file under the applicable app directory. Without this digital signature, the
-  gatekeepers cannot merge the code from the contributor to the Xilinx Tcl Store.
+  gatekeepers cannot merge the code from the contributor to the Xilinx Tcl Store.The company name should
+  also appear on the first line of the file:
+
+   ```
+   Copyright (c) 2014, <Company Name>
+   ```
 
 2. How do I request permission to add a new script to an existing app?
 
