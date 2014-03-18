@@ -93,3 +93,5 @@ For some companies that are concerned about applications querying information ou
 Vivado supports local repositories for sharing code locally rather than through the publicly git repository.  This is used for testing and local development of new apps, as well as to share private repos that should not be accessible to the public.  Make sure this param is set prior to opening the repo browse view - and do not change this value during your Vivado session.    To point Vivado to a local repo, the following parameter can be set:
 
 `set_param tclapp.sharedRepoPath <PATH_TO_LOCAL_REPO>`
+
+**Note: This parameter is not available with Vivado 2013.4**
