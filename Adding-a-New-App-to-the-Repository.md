@@ -92,7 +92,7 @@ package provide ::tclapp::mycompany::myapp 1.0
 
 Note: In the above example, the initial version of the package is 1.0 although it does not have to be. This is up to the app owner to decide on the package version number.
 
-Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The package version number will need to be incremented for every change made to the app.
+Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the handling of packages by the Tcl language.
 
 ### Customize the App
 

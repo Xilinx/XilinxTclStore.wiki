@@ -39,6 +39,9 @@ The approval process is also equivalent as adding a new app.  The pull request i
 4. Run the linter and fix any errors
 5. Run the package generation flows and make sure the pkg and tcl index files are added
 6. **Update the app version number**. If this version is not updated, the changes made in the app won't be pulled by other users
+
+  Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the handling of packages by the Tcl language.
+
 7. If a new script is added to the app, then add a new test script to the app's regression test suite.
 
    if the only changes are updates in some existing script(s), then verify whether the changes should result in adding one of more test to the app's regression test suite
