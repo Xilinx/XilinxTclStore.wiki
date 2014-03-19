@@ -183,14 +183,13 @@ Here is a more concrete example:
 ```
 
 This example app has one mandatory positional arg, which is the name of a file it will generate. It also has a mandatory
-flag -owner, and an optional arg -date, which has a default value. Assuming this app was called "touch", an example usage might be:
+flag -owner, and an optional arg -date, which has a default value. Assuming this proc was called "myproc", an example usage might be:
 
 ```bash
-  touch /home/joe_USER/myfile -owner root
+  ::tclapp::mycompany::myapp::myproc /home/joe_USER/myfile -owner root
 ```
 
-Use of this command would result in the creation of a file named /home/joe_USER/myfile, owned by root, and with
-a file creation date of today.
+Note: If the proc does not accept any argument, the *Argument Usage* section should be defined but left empty.
 
 
 #### Return Value
