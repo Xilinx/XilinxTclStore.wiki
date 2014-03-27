@@ -532,7 +532,7 @@ Make sure you commit the *master* branch to your GitHub repository
   git add .
   git status
   git commit -m "created myapp for mycompany"
-  git push origin mycompany
+  git push origin master
   ```
 
   Note:
