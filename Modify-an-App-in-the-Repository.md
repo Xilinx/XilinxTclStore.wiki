@@ -1,3 +1,5 @@
+### Note: It is recommended to read first [Adding a new app to the repository](Adding-a-New-App-to-the-Repository) as a prerequisite of this document.
+
 # How to Modify an existing app
 
 The process for modifying an app is fairly similar to that of adding a new app.  The difference is that you are typically making smaller check-ins to fewer files.  Usually modifying a single file to fix a bug or adding a new proc.  
@@ -36,17 +38,41 @@ The approval process is also equivalent as adding a new app.  The pull request i
   ```
 
 3. Add/modify the appropriate file(s)
-4. Run the linter and fix any errors
-5. Run the package generation flows and make sure the pkg and tcl index files are added
-6. **Update the app version number**. If this version is not updated, the changes made in the app won't be pulled by other users
 
-  Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the handling of packages by the Tcl language.
+4. Disable Catalog Refresh
 
-7. If a new script is added to the app, then add a new test script to the app's regression test suite.
+  It is recommending to disable the catalog refresh during the development stage. To disable refresh capability, the following Tcl param can be set in the startup init.tcl script for all Vivado sessions:
+
+  `set_param tclapp.enableGitAccess 0`
+
+5. Change the Tcl repository location from within Vivado
+
+  The location of the Tcl app repository can also be specified from within Vivado with the following parameter:
+
+  ```tcl
+  set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
+  ```
+
+6. Run the linter and fix any errors
+7. Run the package generation flows and make sure the pkg and tcl index files are added
+8. **This step is only for the app owner:**
+
+  *Update the app version number*. If the version is not updated, the changes made in the app won't be pulled by other users. Updating the app version also require to re-generate the pkgIndex.tcl with the *pkg_mkIndex* command.
+  
+  The app version is the same as the Tcl package version of the app. For example, the following line defines the app version 1.4 (i.e Tcl package version 1.4) for the *designutils* app:
+  ```tcl
+  package provide ::tclapp::xilinx::designutils 1.4
+  ```
+  
+  Each app must have a single file where the package version is provided.
+
+  Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the Tcl language and how it handles packages.
+
+9. If a new script is added to the app, then add a new test script to the app's regression test suite.
 
    if the only changes are updates in some existing script(s), then verify whether the changes should result in adding one of more test to the app's regression test suite
-8. Run the regression test suite of the app and verify that none of the test have been broken
-9. Commit your changes to your GitHub repo
+10. Run the regression test suite of the app and verify that none of the test have been broken
+11. Commit your changes to your GitHub repo
 
   ```bash
   git add <files_to_include_in_the_commit>
@@ -54,4 +80,4 @@ The approval process is also equivalent as adding a new app.  The pull request i
   git push origin master
   ```
 
-10. Go to github.com and issue a pull request
+12. Go to github.com and issue a pull request

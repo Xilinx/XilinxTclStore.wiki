@@ -18,6 +18,12 @@ env variable is set before you start Vivado.  Once this is set - do not change i
 
 Note: it is recommended to use an absolute path for the repository
 
+### Disable Catalog Refresh
+
+It is recommending to disable the catalog refresh during the development stage. To disable refresh capability, the following Tcl param can be set in the startup init.tcl script for all Vivado sessions:
+
+`set_param tclapp.enableGitAccess 0`
+
 ### Change the Tcl repository location from within Vivado
 
 The location of the Tcl app repository can also be specified from within Vivado with the following parameter:
