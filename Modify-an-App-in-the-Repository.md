@@ -74,7 +74,11 @@ The approval process is also equivalent as adding a new app.  The pull request i
 
    if the only changes are updates in some existing script(s), then verify whether the changes should result in adding one of more test to the app's regression test suite
 
-10. Run the regression test suite of the app and verify that none of the test have been broken
+10. Run the regression test suite of the app and verify that none of the tests have been broken
+
+  ```tcl
+  source <WORKING_DIR>/XilinxTclStore/tclapp/<company>/<app>/test/test.tcl
+  ```
 
 11. Digitally sign the mandatory copyright/legal document
 
