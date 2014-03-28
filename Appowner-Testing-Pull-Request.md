@@ -6,7 +6,7 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
 1. The app owner must first verify that the pull request includes the digitally signed doc/legal.txt file if the contributor is a new contributor for this app.
 
-  If the contributor is contributing for the first time on this app and has not digitally sign doc/legal.txt, then the pull request cannot be merged for legal resons.
+  If the contributor is contributing for the first time on this app and has not digitally sign doc/legal.txt, then the pull request cannot be merged for legal reasons.
   
   Any new proc for the app should also have a regression test under *./test* and, if possible, a detailed documentation under *./doc* .
 
@@ -72,13 +72,13 @@ To prevent corruption of your working area, it is recommended to perform the fol
   package provide ::tclapp::xilinx::designutils 1.4 
   ```
 
-  Refer to [here] (Adding-a-New-App-to-the-Repository) for additional information regarding the app version.
+  Refer to [*Create the Package Provider*] (Adding-a-New-App-to-the-Repository) for additional information regarding the app version.
 
 9. Update the catalog
 
   The catalog XML must be updated to reflect the change in the app version. Any new proc added and exported for the user must be added to the catalog as well.
 
-  Refer to [here] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the catalog XML.
+  Refer to [*Update the catalog to make the app available to the GUI*] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the catalog XML.
 
 10. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged:
   ```bash
@@ -141,17 +141,25 @@ To prevent corruption of your working area, it is recommended to perform the fol
   ```bash
   git status
   git add <LIST_OF_NEW_AND_UPDATED_FILES>
-  git commit -m 'Merge pull request 221. Updated designutils version to 1.4'
+  git commit -m 'Merge pull request 173. Updated designutils version to 1.4'
   ```
 
-18. Push your changes to your GitHub repository
+18. Verify that all the files have been commited
+
+  ```bash
+  git status
+  ```
+  
+  If some files have been missed, they should be added now and a new *git commit* should be issued.
+
+19. Push your changes to your GitHub repository
 
   ```bash
   git push origin master
   ```
 
-19. Go to GitHub and create a pull request
+20. Go to GitHub and create a pull request
 
-20. If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
+21. If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
 
-21. Once the pull request has been merged by the gatekeeper, remove the temporary directory where the Xilinx repo has been checked out
+22. Once the pull request has been merged by the gatekeeper, remove the temporary directory where the Xilinx repo has been checked out
