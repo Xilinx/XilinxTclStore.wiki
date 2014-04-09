@@ -111,3 +111,7 @@
   bottom of the settings page.
   
   Note: Once you forked repository has been deleted, you can go back to the Xilinx Tcl Store repository and re-fork the repository.
+
+14. GitHub does not seem to work properly. How can I check the status of GitHub?
+
+  It can happen that GitHub experiences some technical issues. The status of GitHub can be checked on this [page](https://status.github.com/).
