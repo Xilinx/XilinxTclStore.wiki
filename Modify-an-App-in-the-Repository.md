@@ -53,11 +53,13 @@ The approval process is also equivalent as adding a new app.  The pull request i
   set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
   ```
 
-6. Run the linter and fix any errors
+6. Source all the new and/or updated Tcl scripts to make sure they don't have any syntax error
 
-7. Run the package generation flows and make sure the pkg and tcl index files are added
+7. Run the linter and fix any errors
 
-8. **This step is only for the app owner:**
+8. Run the package generation flows and make sure the pkg and tcl index files are added
+
+9. **This step is only for the app owner:**
 
   *Update the app version number*. If the version is not updated, the changes made in the app won't be pulled by other users. Updating the app version also require to re-generate the pkgIndex.tcl with the *pkg_mkIndex* command.
   
@@ -70,17 +72,17 @@ The approval process is also equivalent as adding a new app.  The pull request i
 
   Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the Tcl language and how it handles packages.
 
-9. If a new script is added to the app, then add a new test script to the app's regression test suite.
+10. If a new script is added to the app, then add a new test script to the app's regression test suite.
 
    if the only changes are updates in some existing script(s), then verify whether the changes should result in adding one of more test to the app's regression test suite
 
-10. Run the regression test suite of the app and verify that none of the tests have been broken
+11. Run the regression test suite of the app and verify that none of the tests have been broken
 
   ```tcl
   source <WORKING_DIR>/XilinxTclStore/tclapp/<company>/<app>/test/test.tcl
   ```
 
-11. Digitally sign the mandatory copyright/legal document
+12. Digitally sign the mandatory copyright/legal document
 
   The contributor's code can only be merged inside the Xilinx Tcl Store is he/her as digitally sign the copyright/legal document under the following location:
   
@@ -100,7 +102,7 @@ The approval process is also equivalent as adding a new app.  The pull request i
   
   Note: the *\<github id\>* is the GitHub User ID, not the company email or Linux identifier.
 
-12. Commit your changes to your GitHub repo
+13. Commit your changes to your GitHub repo
 
   ```bash
   git add <files_to_include_in_the_commit>
@@ -108,4 +110,4 @@ The approval process is also equivalent as adding a new app.  The pull request i
   git push origin master
   ```
 
-13. Go to github.com and issue a pull request
+14. Go to github.com and issue a pull request

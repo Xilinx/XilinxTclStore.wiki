@@ -283,7 +283,15 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   ...
   ```
 
-3. Testing the app inside of the Tcl Store environment
+3. Check that the script can be sourced
+
+  Any error that would come at the time the script is sourced would prevent the entire app from being loaded.
+
+  ```tcl
+  source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
+  ```
+
+4. Testing the app inside of the Tcl Store environment
 
   Once the code of an app has been tested as a standalone Tcl package, the next step is to check the integration of the app inside the Tcl Store.
   
@@ -341,7 +349,7 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   
   Note: if an app is already installed, using *tclapp::update* or *tclapp::install* result in both case in the app being un-installed first before being re-installed.
 
-4. Update the catalog to make the app available to the GUI
+5. Update the catalog to make the app available to the GUI
 
   To speed up the loading of Vivado, the GUI relies on an XML file to build the list of available apps and the list of procs for each app.
   
@@ -431,14 +439,6 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
  
   [[/images/TclAppStoreGUI-Properties.png|align=center|width=961px|alt=Properties in the GUI]]
 
-
-5. Check that the script can be sourced
-
-  Any error that would come at the time the script is sourced would prevent the entire app from being loaded.
-
-  ```tcl
-  source <WORKING_DIR>/tclapp/mycompany/myapp/myscript.tcl
-  ```
 
 6. Add the mandatory copyright/legal document
 
