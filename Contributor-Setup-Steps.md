@@ -2,8 +2,8 @@
 
 The contributor must follow the following steps to setup the GitHub account and prepare the local repository.
 
-1. Get a github account \<USER\> and download and install git on your machine (GitHub for Windows)
-2. Ask for permission to XilinxTclStore repository by sending e-mail to tclstore@xilinx.com . The permission is needed to be able to send push requests to the Gate Keepers.
+1. Create a github account \<USER\> from http://www.github.com . For Windows users, download and install git on your machine (GitHub for Windows). For Linux users, a Git client can be downloaded from GitHub if it is not already installed.
+2. Ask for permission to XilinxTclStore repository by sending an e-mail to tclstore@xilinx.com with your GitHub username. The permission is needed to be able to send push requests to the Gate Keepers.
 3. Sign on to github.com
 4. Switch to Xilinx at upper left side by your account name \<USER\> 
 5. Click Xilinx/XilinxTclStore under Repositories
