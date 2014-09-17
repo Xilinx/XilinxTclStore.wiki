@@ -1,8 +1,3 @@
-# Accessing Xilinx Tcl Store During Beta Program (2013.4)
-During the beta program, the Xilinx Tcl Store is controlled by the following param (2013.4 ONLY):
-
-`set_param gui.enableTclAppStore 1`
-
 # Opening and Browsing the App Repository
 In the menu bar, go choose *Tools->Xilinx Tcl Store*
 
@@ -90,8 +85,8 @@ For some companies that are concerned about applications querying information ou
 [[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1241px|alt=Figure 6 - GIT Access Disabled]]
 
 #Shared or Local Repositories
-Vivado supports local repositories for sharing code locally rather than through the publicly git repository.  This is used for testing and local development of new apps, as well as to share private repos that should not be accessible to the public.  Make sure this param is set prior to opening the repo browse view - and do not change this value during your Vivado session.    To point Vivado to a local repo, the following parameter can be set:
+Vivado supports local repositories for sharing code locally rather than through the publicly git repository.  This is used for testing and local development of new apps, as well as to share private repos that should not be accessible to the public.  To point Vivado to a local repo, the following environment variable can be set:
 
-`set_param tclapp.sharedRepoPath <PATH_TO_LOCAL_REPO>`
+`setenv XILINX_TCLAPP_REPO <PATH_TO_LOCAL_REPO>`
 
-**Note: This parameter is not available with Vivado 2013.4**
+**Note: The catalog cannnot be refreshed when pointing to a local repository**

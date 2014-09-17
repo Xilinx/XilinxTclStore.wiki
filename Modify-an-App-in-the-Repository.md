@@ -1,3 +1,5 @@
+> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+
 ### Note: It is recommended to read first [Adding a new app to the repository](Adding-a-New-App-to-the-Repository) as a prerequisite of this document.
 
 # How to Modify an existing app
@@ -39,27 +41,24 @@ The approval process is also equivalent as adding a new app.  The pull request i
 
 3. Add/modify the appropriate file(s)
 
-4. Disable Catalog Refresh
+4. Change the Tcl repository location for Vivado
 
-  It is recommending to disable the catalog refresh during the development stage. To disable refresh capability, the following Tcl param can be set in the startup init.tcl script for all Vivado sessions:
+  The location of the Tcl app repository is specified with the environment variable XILINX_TCLAPP_REPO:
 
-  `set_param tclapp.enableGitAccess 0`
-
-5. Change the Tcl repository location from within Vivado
-
-  The location of the Tcl app repository can also be specified from within Vivado with the following parameter:
-
-  ```tcl
-  set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
+  ```bash
+  export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
+  export XILINX_LOCAL_USER_DATA=NO
   ```
 
-6. Source all the new and/or updated Tcl scripts to make sure they don't have any syntax error
+  Note: The environment variable XILINX_LOCAL_USER_DATA needs to be set to NO to disable caching of the catalog XML files
 
-7. Run the linter and fix any errors
+5. Source all the new and/or updated Tcl scripts to make sure they don't have any syntax error
 
-8. Run the package generation flows and make sure the pkg and tcl index files are added
+6. Run the linter and fix any errors
 
-9. **This step is only for the app owner:**
+7. Run the package generation flows and make sure the pkg and tcl index files are added
+
+8. **This step is only for the app owner:**
 
   *Update the app version number*. If the version is not updated, the changes made in the app won't be pulled by other users. Updating the app version also require to re-generate the pkgIndex.tcl with the *pkg_mkIndex* command.
   
@@ -71,6 +70,10 @@ The approval process is also equivalent as adding a new app.  The pull request i
   Each app must have a single file where the package version is provided.
 
   Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the Tcl language and how it handles packages.
+
+9. Re-generate the app XML file
+
+  Refer to **Update the App XML File** in this [page](Adding-a-New-App-to-the-Repository)
 
 10. If a new script is added to the app, then add a new test script to the app's regression test suite.
 

@@ -1,12 +1,16 @@
+> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+
 # Work Flow between the Contributor, the App Owner and the Gate Keeper
 
-There are two different process, whether the code of the app or the revision number of the app is been updated.
+There are two different process, whether the code of the app or the revision number of the app is been updated. If the contributor is not the app owner, the app revision number should not be updated. Updating the app revision number is only up to the app owner once he/she will have verified the contribution(s).
 
 ## The contributor is updating the app code
 
 1. The Contributor clones his GitHub repo in a local area (Windows or Linux)
 
-2. The Contributor add or modify some code and commit the changes to his/her GitHub repo
+2. The Contributor add or modify some code and commit the changes to his/her GitHub repo.
+
+   Note: The app revision number should not have been updated. However, the app XML file must have been updated.
 
 3. The Contributor goes to GitHub.com and submit a *pull request*
 
@@ -14,7 +18,9 @@ There are two different process, whether the code of the app or the revision num
 
 5. The App Owner gets notified. He has the responsability to check the code inside the pull request (linter and regression test suite)
 
-6. If the code is passing the tests, the App Owner adds a comment to the *pull request* from GitHub.com
+6. If the code is passing the tests, the App Owner can increment the app revision number. That's only after incrementing the app revision number that the changes become available to all the users through "Refresh Catalog". 
+
+  The app owner must re-generate the various files (tclIndex, pkgIndex.tcl, app.xml) as described in other section of the Wiki.
   
    If the code is failing the tests, the App Owner adds some explainations to the *pull request* from GitHub.com and rejects the *pull request*
    

@@ -1,3 +1,5 @@
+> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+
 # App Owner Steps for Testing a Pull Request
 
 Make sure you are set up as a normal contributor [(name/email/proxy config settings)](Contributor-Setup-Steps)
@@ -51,8 +53,8 @@ To prevent corruption of your working area, it is recommended to perform the fol
 7. Now that the code from the pull request has been merged, the next steps are to verify that the app regression test is not broken and that app version and catalog are updated
   - The Vivado linter must be run on the app scripts
   - The app test suite must be run to verify that the code does not break the regression tests
-  - The app version must be incremented
-  - The catalog XML needs to be updated to reflect the changes (when applicable)
+  - The app version must be incremented if the changes must be pushed to the community
+  - The app XML needs and other system files such as tclIndex pkgindex.tcl must be updated to reflect the changes (when applicable)
 
 8. Increment the app version.
 
@@ -74,15 +76,16 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
   Refer to [*Create the Package Provider*] (Adding-a-New-App-to-the-Repository) for additional information regarding the app version.
 
-9. Update the catalog
+9. Update the app XML
 
-  The catalog XML must be updated to reflect the change in the app version. Any new proc added and exported for the user must be added to the catalog as well.
+  The app XML must be updated to reflect the change in the app. The revision history must be added to the app XML as well.
 
-  Refer to [*Update the catalog to make the app available to the GUI*] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the catalog XML.
+  Refer to [*Update the App XML File*] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the app XML.
 
 10. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged:
   ```bash
   shell% setenv XILINX_TCLAPP_REPO <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore
+  shell% setenv XILINX_LOCAL_USER_DATA NO
   shell% vivado -nojournal -nolog
   ```
   Or set the parameter *tclapp.sharedRepoPath* inside Vivado:
@@ -93,10 +96,6 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
 11. If the app is not already installed, it can be installed from the command line with the *::tclapp::install* command
 
-  Make sure that GIT Access is turned off. Otherwise the Tcl Store will not use the catalog from the local XilinxTclStore repository
-  ```tcl
-  set_param tclapp.enableGitAccess 0 
-  ```
   Use the *::tclapp::install* command to install your app. If the app is already installed, the command will un-install the app first before re-installing it:
   ```tcl
   ::tclapp::install <COMPANY>::<APP>
@@ -119,7 +118,9 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
   The list of arguments should be verified as well as the description and return value of each procedure.
 
-13. Open the GUI and check the list of procs displayed under the app. If some of the exported procs are missing, this is most likely due to the catalog XML that has not been rebuilt.
+13. Open the GUI and check the list of procs displayed under the app. If some of the exported procs are missing, this is most likely due to the release catalog XML that has not been rebuilt.
+
+  Refer to [*Update the Release XML File for GUI testing*] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the release catalog XML.
 
 14. Run Vivado linter on the app
   ```bash
@@ -143,6 +144,8 @@ To prevent corruption of your working area, it is recommended to perform the fol
   git add <LIST_OF_NEW_AND_UPDATED_FILES>
   git commit -m 'Merge pull request 173. Updated designutils version to 1.4'
   ```
+  
+  Note: Only files under the app area must be commited to GitHub.
 
 18. Verify that all the files have been commited
 

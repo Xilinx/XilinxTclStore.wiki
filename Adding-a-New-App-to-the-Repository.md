@@ -1,54 +1,23 @@
+> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+
 # How to Contribute a New App
 The expectation is that you have already cloned a local repo and developed code and are ready to contribute.
-
---------------------------
-# **_Some commands described in this document have been added to the upcoming Vivado 2014.1 release and might not work with Vivado 2013.4_**
---------------------------
 
 ## My First Vivado Tcl App
 
 ### Let Vivado know where your cloned Tcl repository is located
 
-Before you start Vivado, there is an environment variable to change the location of the default repository.  You need to change this to your local working directory to test the app and generate some needed files.  Set XILINX_TCLAPP_REPO to the location of your cloned repository.  NOTE - this environment variable will be replaced with a Tcl param in 2014.1, but for now (2013.4) you will need to use an env variable.
+Before you start Vivado, there is an environment variable that needs to be set to change the location of the default repository.  You need to change this to your local working directory to test the app and generate some needed files.  Set XILINX_TCLAPP_REPO to the location of your cloned repository.  A second environment variable XILINX_LOCAL_USER_DATA needs to be set to NO to prevent Vivado from caching some of the catalog files.
 ```bash
 export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
+export XILINX_LOCAL_USER_DATA=NO
 ```
 Some of the Tcl app related commmands in Vivado require a Tcl repo to be present so it is important the
 env variable is set before you start Vivado.  Once this is set - do not change it without restarting vivado, we do not currently support multiple repos, and there can be issues if code is not located where it is expected.  We will improve this over time.
 
 Note: it is recommended to use an absolute path for the repository
 
-### Disable Catalog Refresh
-
-It is recommending to disable the catalog refresh during the development stage. To disable refresh capability, the following Tcl param can be set in the startup init.tcl script for all Vivado sessions:
-
-`set_param tclapp.enableGitAccess 0`
-
-### Change the Tcl repository location from within Vivado
-
-The location of the Tcl app repository can also be specified from within Vivado with the following parameter:
-
-```tcl
-set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
-```
-
-Once this parameter has been changed, it is necessary to update or to uninstall/re-install the app to reflect the changes and have the app loaded from the new Tcl repository.
-
-```tcl
-# To update app <APPNAME>, i.e. designutils
-tclapp::update <APPNAME>
-# or
-tclapp::update <COMPANY>::<APPNAME>
-
-# To uninstall/reinstall app <APPNAME>, i.e. designutils
-tclapp::uninstall <APPNAME>
-tclapp::install <APPNAME>
-# or
-tclapp::uninstall <COMPANY>::<APPNAME>
-tclapp::install <COMPANY>::<APPNAME>
-```
-
-Note: it is recommended to use an absolute path for the repository
+Note: the Catalog refresh is automatically disabled when XILINX_TCLAPP_REPO points to a local repository
 
 ### Fetch and merge updates to your cloned repository
 
@@ -101,6 +70,8 @@ Note: In the above example, the initial version of the package is 1.0 although i
 Note: The package version number should have the format \<MAJOR_VERSION\>.\<MINOR_VERSION\>. The \<MINOR_VERSION\> version number needs to be incremented for every change made to the app. Otherwise Vivado will not be able to pull the changes from GitHub. The \<MAJOR_VERSION\> version number needs to be incremented *only* when the changes in the app's API are such that it is no more compatible with the previous version. Those requirements are directly driven by the handling of packages by the Tcl language.
 
 ### Customize the App
+
+> **Note:** The Xilinx Tcl Store requires that the scripts submited to the repository follow some coding guidelines. Refer to UG894 _Tcl Scripting_ for detailed information and examples of the various coding guidelines. The guidelines ensure that the apps are compatible with the Xilinx Tcl Store engine and prevent name collision between the various Tcl scripts inside the repository. The user guide UG894 covers also the command line arguments definition for the Tcl Store.
 
 Your app scripts will not be able to have this same name, but could be placed inside of this package provider file.
 If you already have the app created, then copy it into \<WORKING_DIR\>/tclapp/\<YOUR_COMPANY\>/\<YOUR_APP\>/.
@@ -209,25 +180,6 @@ should be followed by a comma-separated list. By convention, the first category 
 Any additional categories are up to you as the app developer.
 
 
-### Create the Package Index and Tcl Index
-
-To create neccessary tcl index and package files, invoke Vivado (without creating log and journal files).  The instructions below will run commands to create these necessary files in the current directory.
-
-```bash
-cd <WORKING_DIR>/XilinxTclStore/tclapp/mycompany/myapp
-vivado -mode tcl -nolog -nojournal
-```
-
-In Vivado, now issue these Tcl commands:
-
-```tcl
-Vivado% pkg_mkIndex .
-Vivado% auto_mkindex .
-Vivado% exit
-```
-
-**Note: it is recommended for Vivado 2014.1 to edit the file tclIndex and remove any reference to procs that are not user command but just helper procs. Commenting out the line won't be enough and the lines related lines should be removed from the file. The reason is that the catalog generation flow is using tclIndex to extract the list of procs to be exported for the GUI. Helper procs should not be visible in the GUI and therefore should be removed from tclIndex. Next versions of Vivado will better handle the catalog generation flow.**
-
 ### Running the Linter
 
 There is tool in Vivado that checks some basic requirements for the Tcl app store.  This is called a "linting" tool.
@@ -245,15 +197,96 @@ Vivado% lint_files [glob <WORKING_DIR>/tclapp/mycompany/myapp/*.tcl]
 Correct anything the linter identifies as a problem.  Exit Vivado when you are done.
 
 
+### Create the Package Index and Tcl Index
+
+To create neccessary tcl index and package files, invoke Vivado (without creating log and journal files).  The instructions below will run commands to create these necessary files in the current directory.
+
+```bash
+cd <WORKING_DIR>/XilinxTclStore/tclapp/mycompany/myapp
+vivado -mode tcl -nolog -nojournal
+```
+
+In Vivado, now issue these Tcl commands:
+
+```tcl
+Vivado% pkg_mkIndex .
+Vivado% auto_mkindex .
+Vivado% exit
+```
+
+### Create the App XML File
+
+The app XML is used by the Tcl Store engine. It includes the list of exported procs along with their short summary as well as other meta data such as the app's display name, revision history and so forth. The app XML is saved under the app directory and is named app.xml
+
+To generate a new app XML file, use the following commands:
+
+```tcl
+Vivado% tclapp::open_app_catalog mycompany::myapp
+Vivado% tclapp::add_app_property {display} {...}
+Vivado% tclapp::add_app_property {company_display} {...}
+Vivado% tclapp::add_app_property {revision_history} {...}
+Vivado% tclapp::add_app_property {pkg_require} {...}
+Vivado% tclapp::save_app_catalog
+```
+
+  The properties for the app are defined as below:
+
+
+| Property Name    | Purpose                                           |
+| ---------------- | ------------------------------------------------- |
+| display          | Display name for the app inside the GUI. If not defined then the GUI shows the default app name |
+| company_display  | Display name for the company, allow capitalization and spaces |
+| summay           | Few lines summary to explain the purpose of the app |
+| author           | Name of the app owner                             |
+| pkg_require      | Dependency on Vivado package version              |
+| revision_history | Notes of the last changes made to the app         |
+
+  Note: if not specified, the property *display* is replaced in the GUI by the property *name*
+
+  Note: if not specified, the property *company_display* is replaced in the GUI by the property *company*
+  
+  Note: some properties such as *author* and *company* are hidden in the GUI when they are not specified or have an empty content
+
+  The screenshot below illustrates the location where the properties are used in the GUI. The *company* and *author* properties have not been specified and are therefore not displayed.
+ 
+  [[/images/TclAppStoreGUI-Properties.png|align=center|width=961px|alt=Properties in the GUI]]
+
+
+### Update the App XML File
+
+If the app.xml already exists, it is not necessary to specify again the app's meta data as they are preserved. A simplified command tclapp::update_app_catalog can be used instead and only the revision history needs to be specified.
+
+```tcl
+Vivado% tclapp::update_app_catalog mycompany::myapp "<revision history>"
+```
+
+### Update the Release XML File for GUI testing
+
+To be able to test the app inside the Xilinx Tcl Store GUI, it is necessary to update the release catalog XML file.
+
+> Note: The release catalog XML file should never be added to a pull request otherwise the pull request will be rejected. This is only for testing the app inside the GUI.
+
+```tcl
+Vivado% tclapp::update_catalog mycompany::myapp
+```
+
+The release XML can also be updated for multiple apps at once by providing the list of apps:
+
+```tcl
+Vivado% tclapp::update_catalog mycompany1::myapp1 mycompany2::myapp2 ... mycompanyN::myappN
+```
+
 ### Check the App before you Deploy
 
 1. Set XILINX_TCLAPP_REPO to point where the local XilinxTclStore is
   ```bash
   export XILINX_TCLAPP_REPO=<WORKING_DIR>/XilinxTclStore
+  export XILINX_LOCAL_USER_DATA=NO
   ```
   or just the path
   ```bash
   export XILINX_TCLAPP_REPO=<WORKING_DIR>
+  export XILINX_LOCAL_USER_DATA=NO
   ```
   Run Vivado
   ```bash
@@ -265,9 +298,10 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
 2. Testing the app outside of the Tcl Store environment
 
-  Require the package that was provided by the app
+  Require the package that was provided by the app. The package provider script must manually be sourced first.
 
   ```tcl
+  vivado% source <WORKING_DIR>/tclapp/mycompany/myapp/myapp.tcl
   vivado% package require ::tclapp::mycompany::myapp
   ```
   
@@ -295,18 +329,6 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
   Once the code of an app has been tested as a standalone Tcl package, the next step is to check the integration of the app inside the Tcl Store.
   
-  Make sure that GIT Access is turned off. Otherwise the Tcl Store will not use the catalog from the local XilinxTclStore repository.
-
-  ```tcl
-  set_param tclapp.enableGitAccess 0 
-  ```
-  
-  If the local repository has not been specified with the environment variable XILINX_TCLAPP_REPO, the location of the local repo should be set through the following parameter. If the XILINX_TCLAPP_REPO has already been specified before starting Vivado, then this step can be skipped.
-  
-  ```tcl
-  set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
-  ```
-
   The app can be installed from the command line with the following *::tclapp::install* command:
   
   ```tcl
@@ -349,97 +371,12 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
   
   Note: if an app is already installed, using *tclapp::update* or *tclapp::install* result in both case in the app being un-installed first before being re-installed.
 
-5. Update the catalog to make the app available to the GUI
-
-  To speed up the loading of Vivado, the GUI relies on an XML file to build the list of available apps and the list of procs for each app.
-  
-  When a new app or a new proc is added, it is necessary to update the catalog XML file to reflect the changes in the GUI.
-  
-  **Note:** The commands in this section only work from Vivado 2014.1 and upward. For Vivado 2013.4, the catalog XML file must be manually updated.
-
-  **Note:** future versions of Vivado will provide a more automated way to handle the catalog XML file
-
-  The catalog XML for Vivado version \<VERSION\> is located under:  
-
-  ```bash
-  <WORKING_DIR>/XilinxTclStore/catalog/catalog_<VERSION>.xml
-  ```
-  
-  The basic XML structure to be added for an app is:
-
-  ```bash
-    <app>
-      <revision>1.0</revision>
-      <name>MyApp</name>
-      <pkg_require>Vivado 2013.1</pkg_require>
-      <author>Various Contributors</author>
-      <company>xilinx</company>
-      <summary>Various Utilities</summary>
-      <procs>
-        <proc>
-          <name>myproc</name>
-          <summary>A one line summary of what this proc does</summary>
-        </proc>
-      </procs>
-    </app>
-  ```
-  
-  The catalog XML can be altered through some Tcl commands. The following example is an illustration of those commands for the above XML:
-
-  ```tcl
-  # Load the catalog. Vivado automatically picks up the catalog that matches the version of the tool being run
-  tclapp::load_catalog <WORKING_DIR>/XilinxTclStore
-  # Add the full path to the app
-  tclapp::add_app_path <WORKING_DIR>/XilinxTclStore/tclapp/xilinx/MyApp
-  # Add some properties to the app
-  tclapp::add_property xilinx::MyApp {name} {MyApp}
-  tclapp::add_property xilinx::MyApp {display} {A Prettier Name for MyApp}
-  tclapp::add_property xilinx::MyApp {company} {xilinx}
-  tclapp::add_property xilinx::MyApp {company_display} {Xilinx, Inc.}
-  tclapp::add_property xilinx::MyApp {summary} {Various Utilities}
-  tclapp::add_property xilinx::MyApp {author} {Various Contributors}
-  tclapp::add_property xilinx::MyApp {pkg_require} {Vivado 2014.1}
-  tclapp::add_property xilinx::MyApp {revision} 1.0
-  tclapp::add_property xilinx::MyApp {revision_history} {Initial Version}
-  # Define the proc(s) exported by the app. One call per proc
-  tclapp::add_proc xilinx::MyApp myproc
-  # Add a summary for each proc
-  tclapp::add_proc_property xilinx::MyApp myproc {summary} {A one line summary of what this proc does}
-  # Save the catalog to the directory where Vivado was started
-  tclapp::save_catalog tclstore.xml
-  # Or save the catalog directly under the correct location
-  tclapp::save_catalog <WORKING_DIR>/XilinxTclStore/catalog/catalog_<VERSION>.xml
-  # For example:
-  tclapp::save_catalog <WORKING_DIR>/XilinxTclStore/catalog/catalog_2014.1.xml
-  ```
+5. Verify the app information inside the GUI
 
   Open the GUI and verify that all the information related to the app are correct.
   
-  The properties for the app are defined as below:
+  Verify that the app can be installed. Once installed, right click on a proc and verify that the embedded help can be displayed. Uninstall the app.
   
-  | Property Name    | Purpose                                           |
-  | ---------------- | ------------------------------------------------- |
-  | name             | Directory name for the app under XilinxTclStore/\<company\> |
-  | display          | Display name for the app inside the GUI. If not defined then the GUI shows the default app name |
-  | company          | Directory name for the company under XilinxTclStore |
-  | company_display  | Display name for the company, allow capitalization and spaces |
-  | summay           | Few lines summary to explain the purpose of the app |
-  | author           | Name of the app owner                             |
-  | pkg_require      | Dependency on Vivado package version              |
-  | revision         | Revision number of the app                        |
-  | revision_history | Notes of the last changes made to the app         |
-
-  Note: if not specified, the property *display* is replaced in the GUI by the property *name*
-
-  Note: if not specified, the property *company_display* is replaced in the GUI by the property *company*
-  
-  Note: some properties such as *author* and *company* are hidden in the GUI when they are not specified or have an empty content
-
-  The screenshot below illustrates the location where the properties are used in the GUI. The *company* and *author* properties have not been specified and are therefore not displayed.
- 
-  [[/images/TclAppStoreGUI-Properties.png|align=center|width=961px|alt=Properties in the GUI]]
-
-
 6. Add the mandatory copyright/legal document
 
   To be accepted inside the Xilinx Tcl Store, each app must include a copyright/legal document under the following location:
@@ -523,13 +460,15 @@ Correct anything the linter identifies as a problem.  Exit Vivado when you are d
 
 ### Commit Changes
 
-Make sure you commit the *master* branch to your GitHub repository
+**Note:** **Only files under the app directory must be commited. Do not include any file from the catalog directory**
+
+Make sure you commit the *master* branch to your GitHub repository.
 
   ```bash
-  cd <WORKING_DIR>/XilinxTclStore
+  cd <WORKING_DIR>/XilinxTclStore/tclapp/<company>
   git checkout master
   git status
-  git add .
+  git add <app>
   git status
   git commit -m "created myapp for mycompany"
   git push origin master
@@ -544,10 +483,10 @@ Make sure you commit the *master* branch to your GitHub repository
   git add file4
   ```
 
-  Or all the files that have changed:
+  Or all the files that have changed under the app:
   
   ```bash
-  git add .
+  git add <app>
   ```
   
 

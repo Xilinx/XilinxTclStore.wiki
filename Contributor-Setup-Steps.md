@@ -90,6 +90,8 @@ git config --global https.postBuffer 524288000
   git add tclapp/<YOUR_COMPANY>/<YOUR_APP>
   ```
 
+  **Note:** **Only** files under the app area must be added. For example, none of the files under the catalog directory should be added to the commit. Any pull request that includes file(s) outside of the app area will be rejected.
+
 6. Commit to local repository
   ```bash
   git commit -m "your description of the changes"
