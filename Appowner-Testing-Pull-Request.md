@@ -88,12 +88,6 @@ To prevent corruption of your working area, it is recommended to perform the fol
   shell% setenv XILINX_LOCAL_USER_DATA NO
   shell% vivado -nojournal -nolog
   ```
-  Or set the parameter *tclapp.sharedRepoPath* inside Vivado:
-  ```bash
-  shell% vivado -nojournal -nolog
-  vivado% set_param tclapp.sharedRepoPath <WORKING_DIR>/XilinxTclStore
-  ```
-
 11. If the app is not already installed, it can be installed from the command line with the *::tclapp::install* command
 
   Use the *::tclapp::install* command to install your app. If the app is already installed, the command will un-install the app first before re-installing it:
