@@ -75,17 +75,24 @@ The approval process is also equivalent as adding a new app.  The pull request i
 
   Refer to **Update the App XML File** in this [page](Adding-a-New-App-to-the-Repository)
 
-10. If a new script is added to the app, then add a new test script to the app's regression test suite.
+10. Re-generate the release XML files for GUI testing
+
+  Refer to **Update the Release XML File for GUI testing** in this [page](Adding-a-New-App-to-the-Repository)
+
+  Note: the release XML files should never be committed with the app changes. Those files should only
+  be generated for GUI testing
+
+11. If a new script is added to the app, then add a new test script to the app's regression test suite.
 
    if the only changes are updates in some existing script(s), then verify whether the changes should result in adding one of more test to the app's regression test suite
 
-11. Run the regression test suite of the app and verify that none of the tests have been broken
+12. Run the regression test suite of the app and verify that none of the tests have been broken
 
   ```tcl
   source <WORKING_DIR>/XilinxTclStore/tclapp/<company>/<app>/test/test.tcl
   ```
 
-12. Digitally sign the mandatory copyright/legal document
+13. Digitally sign the mandatory copyright/legal document
 
   The contributor's code can only be merged inside the Xilinx Tcl Store is he/her as digitally sign the copyright/legal document under the following location:
   
@@ -105,7 +112,7 @@ The approval process is also equivalent as adding a new app.  The pull request i
   
   Note: the *\<github id\>* is the GitHub User ID, not the company email or Linux identifier.
 
-13. Commit your changes to your GitHub repo
+14. Commit your changes to your GitHub repo
 
   ```bash
   git add <files_to_include_in_the_commit>
@@ -113,4 +120,4 @@ The approval process is also equivalent as adding a new app.  The pull request i
   git push origin master
   ```
 
-14. Go to github.com and issue a pull request
+15. Go to github.com and issue a pull request
