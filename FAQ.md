@@ -20,7 +20,6 @@
    Copyright (c) 2014, <Company Name>
    ```
    
-
 2. Where can I find some Git tutorials?
 
   Many Git and GitHub ressources and training can be found online. Some of those resources can be found on GitHub:
