@@ -49,7 +49,7 @@ tclstore@xilinx.com
 
 ## Vivado Releases that are Accepting Contributions
 
-[Which Vivado releases and Git branches are opened for contributions?](Current-Branch-for-Contribution.md)
+[Which Vivado releases and Git branches are opened for contributions?](Current-Branch-for-Contribution)
 
 ------------------------------
 
