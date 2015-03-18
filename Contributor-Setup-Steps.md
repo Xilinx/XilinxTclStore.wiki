@@ -76,10 +76,11 @@ git config --global https.postBuffer 524288000
 
 3. Check out the entire master branch (you can also check out individual files by passing the specific file name).  Below is the command for checking out the entire default *master* branch.
   ```bash
-  git checkout 
-  OR
   git checkout master
+  Or
+  git checkout <branch>
   ```
+  **Note:** Although most of the contributions typically target the *master* branch, the actual branch accepting contributions needs to be checked on this [page](Current-Branch-for-Contribution.md).
 
 4. Add your application code to the respective directory.  For a new app, create the directories following the taxonomy tclapp/\<YOUR_COMPANY\>/\<YOUR_APP\> (for an example see tclapp/mycompany/myapp), including test code.  Note you can use your github account name in place of \<YOUR_COMPANY\> if you would like.<p>
     For more information on creating application, refer to the following section: [How to Contribute a New App](Adding-a-New-App-to-the-Repository)

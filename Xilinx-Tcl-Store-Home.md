@@ -4,10 +4,10 @@ Welcome to the Xilinx Tcl Store GitHub Repository!
 
 The Tcl Store is an open source repository of Tcl code designed primarily, but not necessarily for use with the Xilinx Vivado Design Suite.  An app is a grouping or collection of one or more Tcl scripts that is published and maintained by an owner.  The app owner acts as a gatekeeper for that code and we only accept contributions for an app from the owner.  In addition, the entire repository is managed by a Xilinx gatekeeper that controls pushes to the public repo.
 
-This project is currently in a "beta" phase, and we are limiting access.  To contribute, either by adding a new app, or by modifying an existing app, please send an email to:
+To contribute, either by adding a new app, or by modifying an existing app, please send an email to:
 tclstore@xilinx.com
 
-> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+> **_The workflows and commands described in this document apply to the upcoming Vivado 2015.1 release_**
 
 ------------------------------
 
@@ -43,7 +43,13 @@ tclstore@xilinx.com
 
 ## For the App Owner
 
-[How to test the pull request before requesting the merge](Appowner-Testing-Pull-Request)
+[How to test the pull request before requesting the merge?](Appowner-Testing-Pull-Request)
+
+------------------------------
+
+## Vivado Releases that are Accepting Contributions
+
+[Which Vivado releases and Git branches are opened for contributions?](Current-Branch-for-Contribution.md)
 
 ------------------------------
 
@@ -55,7 +61,7 @@ Most of the pull request will most likely cover a single app but it could be tha
 
 Once the App Owner(s) gave the blessing for the merge, the Gate Keeper can complete the pull request and merge it inside Xilinx repository:
 
-[How to merge a pull request after blessing from the App Owner](Gatekeeper-Merging-Pull-Request)
+[How to merge a pull request after blessing from the App Owner?](Gatekeeper-Merging-Pull-Request)
 
 ------------------------------
 

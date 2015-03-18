@@ -46,13 +46,15 @@
   
   | App Name      | Company/User  | Owner  |
   | ------------- |:-------------:| ------:|
+  | ultrafast    | Xilinx      | David Pefourque (dpefour@xilinx.com) |
+  | debugUtils   | Xilinx      | David Pefourque (dpefour@xilinx.com) |
   | designUtils  | Xilinx      | David Pefourque (dpefour@xilinx.com) |
-  | diff         | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | projUtils    | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | xsim         | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | modelsim     | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | ies          | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
   | vcs          | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
+  | diff         | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | tk_tunnel    | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | junit        | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
   | myapp        | mycompany   | David Pefourque (dpefour@xilinx.com) |
