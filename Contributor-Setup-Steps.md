@@ -80,7 +80,7 @@ git config --global https.postBuffer 524288000
   Or
   git checkout <branch>
   ```
-  **Note:** Although most of the contributions typically target the *master* branch, the actual branch accepting contributions needs to be checked on this [page](Current-Branch-for-Contribution).
+  **Note:** Although most of the contributions typically target the *master* branch, the actual branch accepting contributions depends on the Vivado release and needs to be checked on this [page](Current-Branch-for-Contribution).
 
 4. Add your application code to the respective directory.  For a new app, create the directories following the taxonomy tclapp/\<YOUR_COMPANY\>/\<YOUR_APP\> (for an example see tclapp/mycompany/myapp), including test code.  Note you can use your github account name in place of \<YOUR_COMPANY\> if you would like.<p>
     For more information on creating application, refer to the following section: [How to Contribute a New App](Adding-a-New-App-to-the-Repository)
@@ -101,9 +101,15 @@ git config --global https.postBuffer 524288000
 7. Push to your cloned master \<USER\>/XilinxTclStore in Github
   ```bash
   git push origin
+  Or
+  git push origin <branch>
   ```
+  **Note:** Although most of the contributions typically target the *master* branch, the actual branch accepting contributions depends on the Vivado release and needs to be checked on this [page](Current-Branch-for-Contribution).
 
 8. Send Pull Request.  Switch back to github.com in a web browser, and navigate to your repo
+
+  **Select the target branch in the drop dowb manu before sending the pull request**
+
   https://help.github.com/articles/creating-a-pull-request 
   
   Press "Pull Request" button right upper-ish 
