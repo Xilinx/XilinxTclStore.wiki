@@ -98,9 +98,9 @@ git config --global https.postBuffer 524288000
   git commit -m "your description of the changes"
   ```
 
-7. Push to your cloned master \<USER\>/XilinxTclStore in Github
+7. Push the branch to your forked Github repository \<USER\>/XilinxTclStore
   ```bash
-  git push origin
+  git push origin master
   Or
   git push origin <branch>
   ```
