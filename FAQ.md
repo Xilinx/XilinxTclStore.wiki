@@ -42,39 +42,19 @@
 
   The Gate Keepers are Greg Daughtry (daughtry@xilinx.com), David Pefourque (dpefour@xilinx.com) and Raj Klair (rvklair@xilinx.com).
 
-7. Who are the app owners?
-  
-  | App Name      | Company/User  | Owner  |
-  | ------------- |:-------------:| ------:|
-  | ultrafast    | Xilinx      | David Pefourque (dpefour@xilinx.com) |
-  | debugUtils   | Xilinx      | David Pefourque (dpefour@xilinx.com) |
-  | designUtils  | Xilinx      | David Pefourque (dpefour@xilinx.com) |
-  | projUtils    | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
-  | xsim         | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
-  | modelsim     | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
-  | ies          | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
-  | vcs          | Xilinx      | Raj Klair (rvklair@xilinx.com)       |
-  | diff         | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
-  | tk_tunnel    | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
-  | junit        | Xilinx      | Nik Cimino (nikc@xilinx.com)         |
-  | myapp        | mycompany   | David Pefourque (dpefour@xilinx.com) |
-  | template     | mycompany   | David Pefourque (dpefour@xilinx.com) |
-
-  Each app has one owner. You need owner permission to be able to add a script to an existing app.  This is normally done by issuing a pull request to the owners master branch of the rep - and they will merge and gate the changes.
-
-8. Who do I contact for a bug report or an enhancement request?
+7. Who do I contact for a bug report or an enhancement request?
 
   For any bug report for an app, please file an issue on GitHub.com with the details.  For enhancement requests contact the owner of the script or the App Owner.  If you already have contribution (pull) access for the app - you can also issue a pull request from git.  For infrastructure enhancements, please contact tclstore@xilinx.com.
 
-9. Do apps have versions?  How does it work?
+8. Do apps have versions?  How does it work?
 
   Yes.  [Click Here for Version Explanation](App-Versions)
 
-10. How does this stuff work under the hood?
+9. How does this stuff work under the hood?
 
   [Click Here for some background on underlying mechanisms](Tcl-Store-Mechanisms)
 
-11. **git push** hangs and return **error: RPC failed; result=56, HTTP code = 0**
+10. **git push** hangs and return **error: RPC failed; result=56, HTTP code = 0**
 
   For example:
 
@@ -94,7 +74,7 @@
   %> git config --global https.postBuffer 524288000
   ```
 
-12. The catalog refresh under Windows does not seem to work
+11. The catalog refresh under Windows does not seem to work
 
   Some Windows plateforms seem to require more time to connect to GIT and refresh the catalog. It is possible to
   increase the timeout amount through the following parameter:
@@ -108,7 +88,7 @@
   # Or more if necessary
   ```
 
-13. How to delete the forked repository under GitHub?
+12. How to delete the forked repository under GitHub?
 
   The forked repository can be deleted under GitHub through the *Settings* page. You will need to browse your forked repository
   and the link to the *Settings* will be on the right hand side. The button to delete the repository is located at the very
@@ -116,6 +96,6 @@
   
   Note: Once you forked repository has been deleted, you can go back to the Xilinx Tcl Store repository and re-fork the repository.
 
-14. GitHub does not seem to work properly. How can I check the status of GitHub?
+13. GitHub does not seem to work properly. How can I check the status of GitHub?
 
   It can happen that GitHub experiences some technical issues. The status of GitHub can be checked on this [page](https://status.github.com/).
