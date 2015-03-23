@@ -1,8 +1,10 @@
-> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+**Important information about Git branch in this document**
+
+Although most of the contributions typically target the *master* branch, the actual branch accepting contributions depends on the Vivado release and needs to be checked on this [page](Current-Branch-for-Contribution).
 
 # Work Flow between the Contributor, the App Owner and the Gate Keeper
 
-There are two different process, whether the code of the app or the revision number of the app is been updated. If the contributor is not the app owner, the app revision number should not be updated. Updating the app revision number is only up to the app owner once he/she will have verified the contribution(s).
+There are two different processes depending on whether the code of the app or the revision number of the app has been updated or not. If the contributor is not the app owner, the app revision number should not be updated. Updating the app revision number is only done by the app owner once he/she has verified the pull requests(s) from other contributor(s).
 
 ## The contributor is updating the app code
 
@@ -46,5 +48,3 @@ The following figure summarizes the above process:
 The following figure summarizes the above process:
 
 [[/images/AppRevisionNumberUpdateProcess.png|align=center|width=840px|alt=Figure 2 - App Revision Number Update Process]]
-
-

@@ -1,4 +1,8 @@
-> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+**Important information about Git branch in this document**
+
+Although most of the contributions typically target the *master* branch, the actual branch accepting contributions depends on the Vivado release and needs to be checked on this [page](Current-Branch-for-Contribution).
+
+In this document, the Git branch can be refered as *master* or *\<branch\>* but the exact [Git branch name](Current-Branch-for-Contribution) should be used for all the Git commands of this document.
 
 ### Note: It is recommended to read first [Adding a new app to the repository](Adding-a-New-App-to-the-Repository) as a prerequisite of this document.
 
@@ -15,7 +19,7 @@ The approval process is also equivalent as adding a new app.  The pull request i
   cd <WORKING_DIR>
   git clone https://github.com/<USER>/XilinxTclStore.git
   cd XilinxTclStore
-  git checkout master
+  git checkout <branch>
   git remote add upstream https://<USER>@github.com/Xilinx/XilinxTclStore.git
   ```
 
@@ -24,7 +28,7 @@ The approval process is also equivalent as adding a new app.  The pull request i
   cd <WORKING_DIR>
   git clone https://<USER>@github.com/<USER>/XilinxTclStore.git
   cd XilinxTclStore
-  git checkout master
+  git checkout <branch>
   git remote add upstream https://<USER>@github.com/Xilinx/XilinxTclStore.git
   ```
 
@@ -35,8 +39,8 @@ The approval process is also equivalent as adding a new app.  The pull request i
   can be pushed to the *origin* remote before making any change:
 
   ```bash
-  git pull upstream master
-  git push origin master
+  git pull upstream <branch>
+  git push origin <branch>
   ```
 
 3. Add/modify the appropriate file(s)
@@ -117,7 +121,7 @@ The approval process is also equivalent as adding a new app.  The pull request i
   ```bash
   git add <files_to_include_in_the_commit>
   git commit -m '<commit message>'
-  git push origin master
+  git push origin <branch>
   ```
 
-15. Go to github.com and issue a pull request
+15. Go to github.com and issue a pull request for the branch \<branch\>

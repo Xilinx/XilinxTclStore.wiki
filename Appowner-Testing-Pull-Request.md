@@ -1,4 +1,8 @@
-> **_The workflows and commands described in this document only apply to the upcoming Vivado 2014.3 release_**
+**Important information about Git branch in this document**
+
+Although most of the contributions typically target the *master* branch, the actual branch accepting contributions depends on the Vivado release and needs to be checked on this [page](Current-Branch-for-Contribution).
+
+In this document, the Git branch can be refered as *master* or *\<branch\>* but the exact [Git branch name](Current-Branch-for-Contribution) should be used for all the Git commands of this document.
 
 # App Owner Steps for Testing a Pull Request
 
@@ -39,7 +43,12 @@ To prevent corruption of your working area, it is recommended to perform the fol
   
   The remote *origin* should point to your GitHub repository and the remote *upstream* should point to Xilinx GitHub repository.
 
-5. Merge the pull request. This step is based on the pull request number that is unique and incremental for each pull request.
+5. Check out the branch \<branch\> that needs to be worked on:
+  ```bash
+  git checkout <branch>
+  ```
+
+6. Merge the pull request. This step is based on the pull request number that is unique and incremental for each pull request.
   ```bash
   git pull upstream refs/pull/<pull_request_number>/head
   ```
@@ -48,15 +57,15 @@ To prevent corruption of your working area, it is recommended to perform the fol
   git pull upstream refs/pull/173/head
   ```
 
-6. Verify that there was no merge conflict. Any conflict must be resolve before proceeding.
+7. Verify that there was no merge conflict. Any conflict must be resolve before proceeding.
 
-7. Now that the code from the pull request has been merged, the next steps are to verify that the app regression test is not broken and that app version and catalog are updated
+8. Now that the code from the pull request has been merged, the next steps are to verify that the app regression test is not broken and that app version and catalog are updated
   - The Vivado linter must be run on the app scripts
   - The app test suite must be run to verify that the code does not break the regression tests
   - The app version must be incremented if the changes must be pushed to the community
   - The app XML needs and other system files such as tclIndex pkgindex.tcl must be updated to reflect the changes (when applicable)
 
-8. Increment the app version.
+9. Increment the app version.
 
   If the app version is not incremented, Vivado won't be able to pull the new changes from GitHub.
   
@@ -76,19 +85,19 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
   Refer to [*Create the Package Provider*] (Adding-a-New-App-to-the-Repository) for additional information regarding the app version.
 
-9. Update the app XML
+10. Update the app XML
 
   The app XML must be updated to reflect the change in the app. The revision history must be added to the app XML as well.
 
   Refer to [*Update the App XML File*] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the app XML.
 
-10. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged:
+11. Start Vivado from a different directory and point to the temporary directory where the Xilinx repo has been checked out and the pull request merged:
   ```bash
   shell% setenv XILINX_TCLAPP_REPO <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore
   shell% setenv XILINX_LOCAL_USER_DATA NO
   shell% vivado -nojournal -nolog
   ```
-11. If the app is not already installed, it can be installed from the command line with the *::tclapp::install* command
+12. If the app is not already installed, it can be installed from the command line with the *::tclapp::install* command
 
   Use the *::tclapp::install* command to install your app. If the app is already installed, the command will un-install the app first before re-installing it:
   ```tcl
@@ -98,7 +107,7 @@ To prevent corruption of your working area, it is recommended to perform the fol
   ```
   Note: the app can also be uninstalled/installed from the GUI.
 
-12. Verify that all the expected procs are visible and accessible under the \<COMPANY\>::\<APP\> namespace
+13. Verify that all the expected procs are visible and accessible under the \<COMPANY\>::\<APP\> namespace
 
   If some procs are missing, it is most likely because they have not been exported inside the Tcl script where they have been defined.
 
@@ -112,26 +121,26 @@ To prevent corruption of your working area, it is recommended to perform the fol
 
   The list of arguments should be verified as well as the description and return value of each procedure.
 
-13. Open the GUI and check the list of procs displayed under the app. If some of the exported procs are missing, this is most likely due to the release catalog XML that has not been rebuilt.
+14. Open the GUI and check the list of procs displayed under the app. If some of the exported procs are missing, this is most likely due to the release catalog XML that has not been rebuilt.
 
   Refer to [*Update the Release XML File for GUI testing*] (Adding-a-New-App-to-the-Repository) for additional information regarding updating the release catalog XML.
 
-14. Run Vivado linter on the app
+15. Run Vivado linter on the app
   ```bash
   vivado% lint_files [glob <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/*.tcl]
   ```
 
-15. Source all the scripts under the app just to make sure that they don't contain some errors that would prevent the app from installing
+16. Source all the scripts under the app just to make sure that they don't contain some errors that would prevent the app from installing
   ```bash
   vivado% foreach file [glob <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/*.tcl] { source -notrace $file }
   ```
 
-16. Run the app test suite
+17. Run the app test suite
   ```bash
   vivado% source <ABSOLUTE_PATH_TO_TEMPORARY_DIRECTORY>/XilinxTclStore/tclapp/mycompany/myapp/test/test.tcl
   ```
 
-17. Add the new files to Git and commit the changes
+18. Add the new files to Git and commit the changes
 
   ```bash
   git status
@@ -141,7 +150,7 @@ To prevent corruption of your working area, it is recommended to perform the fol
   
   Note: Only files under the app area must be commited to GitHub.
 
-18. Verify that all the files have been commited
+19. Verify that all the files have been commited
 
   ```bash
   git status
@@ -149,14 +158,14 @@ To prevent corruption of your working area, it is recommended to perform the fol
   
   If some files have been missed, they should be added now and a new *git commit* should be issued.
 
-19. Push your changes to your GitHub repository
+20. Push your changes to your GitHub repository
 
   ```bash
-  git push origin master
+  git push origin <branch>
   ```
 
-20. Go to GitHub and create a pull request
+21. Go to GitHub and create a pull request for the branch \<branch\>
 
-21. If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
+22. If no issue has been discovered in the pull request during the tests, go to GitHub and add a blessing comment to the Gate Keeper. The merge can only be done once the app owner gives his/her blessing. If there was any issue with the code resulting in failure in the linter or regression test(s), the pull request must be rejected with a comment explaining the issue(s). It is then up to the contributor to fix the issue(s) and re-submit a pull request once the issue(s) have been fixed.
 
-22. Once the pull request has been merged by the gatekeeper, remove the temporary directory where the Xilinx repo has been checked out
+23. Once the pull request has been merged by the gatekeeper, remove the temporary directory where the Xilinx repo has been checked out
