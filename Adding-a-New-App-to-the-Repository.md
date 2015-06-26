@@ -706,6 +706,11 @@ should be followed by a comma-separated list. By convention, the first category 
 Any additional categories are up to you as the app developer.
 
 
+### Vivado Package Version
+
+All the scripts within the same app should require the same Vivado package version. Refer to [the version requirement](App-Versions) for additional information.
+
+
 ### Running the Linter
 
 There is tool in Vivado that checks some basic requirements for the Tcl app store.  This is called a "linting" tool.
