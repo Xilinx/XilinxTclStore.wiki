@@ -45,6 +45,8 @@ The approval process is also equivalent as adding a new app.  The pull request i
 
 3. Add/modify the appropriate file(s)
 
+  Note: all the scripts within the same app should require the same Vivado package version. Refer to the [version requirement](App-Versions) for additional information.
+
 4. Change the Tcl repository location for Vivado
 
   The location of the Tcl app repository is specified with the environment variable XILINX_TCLAPP_REPO:
