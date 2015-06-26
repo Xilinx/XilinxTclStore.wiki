@@ -23,6 +23,8 @@ For example, if an app will only work with the Vivado release 2014.1 or newer, y
 
 Note: The Vivado Tcl package provided by Vivado tool starts with a *1.*. This is to comply with Tcl language regarding the major release number rule for packages.
 
+**Note**: All the scripts within the same app should require the **same** Vivado package. Do not mix-and-match the Vivado package within the same app.
+
 If a script will not work with older versions of Tcl, one may place the following in the app:
 
     package require Tcl 8.5
