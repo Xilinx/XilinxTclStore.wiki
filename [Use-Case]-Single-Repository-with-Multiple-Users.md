@@ -80,3 +80,31 @@ The assumptions are:
   tclapp::install ultrafast
   tclapp::install designutils
   ```
+
+# Auto-Install User Apps
+
+If the administrator want to automatically install some apps for the users, this can be done inside the site level init.tcl or user level init.tcl
+
+When you start Vivado, the tool looks for a Tcl initialization script in the following locations:
+
+1. In the software installation: \<installdir\>/Vivado/version/scripts/init.tcl.
+
+  (Where \<installdir\> is the installation directory where the Vivado Design Suite is installed.)
+
+2. In the local user directory:
+  ```bash
+  a. For Windows 7: %APPDATA%/Roaming/Xilinx/Vivado/init.tcl
+  b. For Linux: $HOME/.Xilinx/Vivado/init.tcl
+  ```
+
+If init.tcl exists in both of these locations, the tool sources the file from the installation directory first, then from your home directory. 
+
+  An app can be automatically loaded by using the *tclapp::load_app* command along with the namespace qualifier of the app.
+
+  For example to auto-load *designutils* and *debugutils*, both lines below should be added to *init.tcl*:
+  ```bash
+  catch { tclapp::load_app xilinx::designutils }
+  catch { tclapp::load_app xilinx::debugutils }
+  ```
+
+ *Note:* The *catch* command is to make sure that any issue with loading the app will not prevent Vivado from starting.
