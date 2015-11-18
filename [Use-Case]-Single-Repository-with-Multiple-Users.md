@@ -1,1 +1,65 @@
-.
+
+This page describes the following use case where a single common repository for the Tcl Store is shared by multiple users.
+
+The assumption are:
+
+1. The common repository is read-only for the users and read-write for the administrator
+
+2. The administrator updates the common repository
+
+# Administrator Workflow
+
+1.	Start with empty directory (e.g /user/admin/tclstore)
+  ```bash
+  mkdir tclstore
+  cd tclstore
+  ```
+
+2.	Create a sub-directory for each Vivado release that will be supported
+  ```bash
+  mkdir 2015.3
+  mkdir 2015.4
+  ```
+
+3. Repeat the following steps for each Vivado release \<release\>:
+
+    1. Set following environment variables:
+      ```bash
+      setenv XILINX_TCLSTORE_USERAREA /user/admin/tclstore/<release>
+      setenv XILINX_LOCAL_USER_DATA YES
+      ```
+
+    2. Start Vivado and open XilinxTclStore GUI
+
+    3. Refresh catalog
+
+    4. Install *all* apps and update those already installed based on the availability of newer app version
+       You should endup with all the apps being installed and up-to-date:
+
+  [[/images/UseCase-AdministratorApps.png|align=center|width=439px|alt=Adminitrator - All Apps Installed]]
+
+
+
+# User Workflow
+
+1.	Set following environment variables before running Vivado release \<release\>:
+  ```bash
+  setenv XILINX_TCLAPP_REPO /user/admin/tclstore/<release>/<release>/XilinxTclStore
+  setenv XILINX_LOCAL_USER_DATA NO
+  ```
+  **Note:** \<release\> appears twice in the path.
+  For example for 2015.3:
+  ```bash
+  setenv XILINX_TCLAPP_REPO /user/admin/tclstore/2015.3/2015.3/XilinxTclStore
+  setenv XILINX_LOCAL_USER_DATA NO
+  ```
+
+2.	Start Vivado and open Xilinx Tcl Store GUI.
+
+  You should see the list of apps with their latest version:
+
+  [[/images/UseCase-UserApps.png|align=center|width=433px|alt=User - All Available Apps]]
+
+  The app versions match the ones installed by the administrator (see first screenshot).
+
+3. The user can install all the necessary apps
