@@ -1,11 +1,13 @@
 
 This page describes the following use case where a single common repository for the Tcl Store is shared by multiple users.
 
-The assumption are:
+The assumptions are:
 
-1. The common repository is read-only for the users and read-write for the administrator
+* The common repository is read-only for the users and read-write for the administrator
 
-2. The administrator updates the common repository
+* The administrator updates the common repository
+
+#### Important: since the repository is read-only for the user, the list of apps installed by the users is not preserved between Vivado sessions. A predefined list of apps can be saved inside the users' init.tcl
 
 # Administrator Workflow
 
@@ -63,3 +65,11 @@ The assumption are:
   The app versions match the ones installed by the administrator (see first screenshot).
 
 3. The user can install all the necessary apps
+
+  **Note: the apps will need to be installed in each new Vivado session. The apps can also be automatically installed through the user's init.tcl
+
+  For example, the following 2 entries inside init.tcl will automatically install both Xilinx's designutils and ultrafast apps at the beginning of each Vivado session
+  ```bash
+  tclapp::install ultrafast
+  tclapp::install designutils
+  ```
