@@ -75,7 +75,7 @@ The assumptions are:
 
   **Note:** the apps will need to be installed in each new Vivado session. The apps can also be automatically installed through the user's init.tcl
 
-  For example, the following 2 entries inside init.tcl will automatically install both Xilinx's designutils and ultrafast apps at the beginning of each Vivado session
+  For example, the following 2 entries inside init.tcl will automatically install both Xilinx's *designutils* and *ultrafast* apps at the beginning of each Vivado session
   ```bash
   tclapp::install ultrafast
   tclapp::install designutils
