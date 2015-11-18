@@ -31,16 +31,22 @@ The assumptions are:
       setenv XILINX_LOCAL_USER_DATA YES
       ```
 
+      For example for 2015.3:
+      ```bash
+      setenv XILINX_TCLSTORE_USERAREA /user/admin/tclstore/2015.3
+      setenv XILINX_LOCAL_USER_DATA YES
+      ```
+
     2. Start Vivado and open XilinxTclStore GUI
 
     3. Refresh catalog
 
-    4. Install *all* apps and update those already installed based on the availability of newer app version
-       You should endup with all the apps being installed and up-to-date:
+    4. Install **all** available apps and update those already installed based on the availability of newer app version
+       You should end-up with all the apps being installed and up-to-date:
 
   [[/images/UseCase-AdministratorApps.png|align=center|width=439px|alt=Adminitrator - All Apps Installed]]
 
-
+       *Note:* apps that are not installed by the administrator will not be available to the users.
 
 # User Workflow
 
