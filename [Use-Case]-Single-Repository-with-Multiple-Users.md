@@ -7,7 +7,7 @@ The assumptions are:
 
 * The administrator updates the common repository
 
-#### Important: since the repository is read-only for the user, the list of apps installed by the users is not preserved between Vivado sessions. A predefined list of apps can be saved inside the users' init.tcl
+#### Important: since the repository is read-only for the users, the list of apps installed by the users is not preserved between Vivado sessions. A predefined list of apps can be however saved inside the users' init.tcl
 
 # Administrator Workflow
 
@@ -42,11 +42,12 @@ The assumptions are:
     3. Refresh catalog
 
     4. Install **all** available apps and update those already installed based on the availability of newer app version
+
+       *Note:* apps that are not installed by the administrator will not be available to the users.
+
        You should end-up with all the apps being installed and up-to-date:
 
   [[/images/UseCase-AdministratorApps.png|align=center|width=439px|alt=Adminitrator - All Apps Installed]]
-
-       *Note:* apps that are not installed by the administrator will not be available to the users.
 
 # User Workflow
 
@@ -72,7 +73,7 @@ The assumptions are:
 
 3. The user can install all the necessary apps
 
-  **Note: the apps will need to be installed in each new Vivado session. The apps can also be automatically installed through the user's init.tcl
+  **Note:** the apps will need to be installed in each new Vivado session. The apps can also be automatically installed through the user's init.tcl
 
   For example, the following 2 entries inside init.tcl will automatically install both Xilinx's designutils and ultrafast apps at the beginning of each Vivado session
   ```bash
