@@ -16,12 +16,18 @@ If you have an issue or an enhancement request, file a Github issue (instruction
   
   3. Fill up the title and comment fields
 
-  The app name and proc name should be mentioned with the following format (\<APPNAME\>/\<PROCNAME\>)
+  The app name and proc name should be mentioned in the title with the following format (\<APP_NAME\>::\<PROC_NAME\>)
 
   For example:
   ```bash
   <TITLE> = Needs runtime improvement (designutils::get_inter_slr_nets)
   ```
+  The *Comment* field should have detailed explanations regarding the issue or request. 
 
+  Some of the information that must be provided are:
+
+      * Vivado release
+      * Technology
+      * App version (available through the Xilinx Tcl Store GUI)
 
   4. Submit the issue
