@@ -6,7 +6,9 @@
 
 ### Issue or Enhancement Request Workflow
 
-If you have an issue or an enhancement request, file a Github issue (instructions below)
+  - **For *Project Utilities* (projutils) and all simulation apps, please contact your Xilinx representative to file a CR for any issue or enhancement.**
+
+  - For other apps (Xilinx or 3rd party), if you have an issue or an enhancement request, file a Github issue (instructions below)
 
 ### How To File a Github Issue
 
