@@ -7,8 +7,6 @@ The Tcl Store is an open source repository of Tcl code designed primarily, but n
 To contribute, either by adding a new app, or by modifying an existing app, please send an email to:
 tclstore@xilinx.com
 
-> **_The workflows and commands described in this document apply to the upcoming Vivado 2015.1 release_**
-
 ------------------------------
 
 ## User Access to the Xilinx Tcl Store
