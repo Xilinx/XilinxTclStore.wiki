@@ -64,17 +64,19 @@ Categories:
 xilinxtclstore, designutils, user-written
 ```
 
-# Acessing Source Code from an Installed App
+# Accessing Source Code from an Installed App
 
 There are 2 ways to access the source code for an app or particular proc.
 
-The app summary includes a URL link to Github. Clicking this links opens the default browser to the app page inside GitHub repository. From there, the source code of invididual procs can be accessed:
+The app header includes a URL link to Github. Clicking this links opens the default browser directly to the app page inside GitHub. From there, the source code of invididual procs can be accessed:
 
 [[/images/TclAppStoreGUI-GithubAppSource.png|align=center|width=1245px|alt=Figure 4 - Acessing App Page under GitHub]]
 
 Once an app has been installed, the proc names change as an hyperlink. Clicking on any proc name opens a context window with a *View Source Code* menu item. Selecting *View Source Code* opens a windows with the source code of the selected proc.
 
 [[/images/TclAppStoreGUI-ProcSource.png|align=center|width=1245px|alt=Figure 5 - Displaying Source Code from a Proc]]
+
+Note: If a proc depends on other procs, then those other procs won't displayed as dependencies cannot be extracted. In this case, the full code can be browsed from GitHub by following the app's URL
 
 # Updating an App
 If after refreshing the catalog a new version of an app is available, the app can be automatically updated by pushing the *Update* button. A warning icon on the app is showing that a new version is available.
@@ -86,6 +88,21 @@ Select the app that you have installed.  In the details section there is a hyper
 
 [[/images/TclAppStoreGUI-Uninstall2.png|align=center|width=1245px|alt=Figure 7 - Uninstall an App]]
 
+# Searching the Tcl Store
+To search through the Tcl Store, use the embedded search located above the list of apps. The search apllies on the proc names and proc summaries. The list of apps is reduced to those having 1 or more matches. Once an app is selected, the matching areas are highlighted in whites when non-matching are greyed out.
+
+[[/images/TclAppStoreGUI-Search2.png|align=center|width=1245px|alt=Figure 8 - Search the Tcl Store]]
+
+# Listing all Installed Apps
+Click on the Installed tab in the Xilinx Tcl Store dialog.  
+
+[[/images/TclAppStoreGUI-ListInstalled.png|align=center|width=1245px|alt=Figure 9 - List Installed Apps]]
+
+# Listing Apps that can be Updated
+After refreshing the catalog, if any update is available, you can click on the Updates tab in the Xilinx Tcl Store dialog. An app can be updated by clicking the Update button.
+
+[[/images/TclAppStoreGUI-ListUpdates.png|align=center|width=1245px|alt=Figure 10 - List Available Updates]]
+
 # Refreshing the Repository
 Click on the Refresh button in the Xilinx Tcl Store dialog.  This action queries the git repository and refresh the app catalog to get the latest version of each installed app.
 
@@ -96,7 +113,7 @@ For some companies that are concerned about applications querying information ou
 
 `set_param tclapp.enableGitAccess 0`
 
-[[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1245px|alt=Figure 8 - GIT Access Disabled]]
+[[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1245px|alt=Figure 11 - GIT Access Disabled]]
 
 #Shared or Local Repositories
 Vivado supports local repositories for sharing code locally rather than through the publicly github repository.  This is mainly used for testing and during the development stage for the Tcl Store. But it can as well be used to share private repos that should not be accessible to the public.  To point Vivado to a local repo, the following environment variable can be set:
