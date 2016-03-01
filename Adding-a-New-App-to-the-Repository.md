@@ -261,7 +261,7 @@ Vivado% tclapp::save_app_catalog
 
   The screenshot below illustrates the location where the properties are used in the GUI. The *company* and *author* properties have not been specified and are therefore not displayed.
  
-  [[/images/TclAppStoreGUI-Properties.png|align=center|width=961px|alt=Properties in the GUI]]
+  [[/images/TclAppStoreGUI-Properties.png|align=center|width=1172px|alt=Properties in the GUI]]
 
 
 ### Update the App XML File
@@ -782,7 +782,7 @@ Vivado% tclapp::save_app_catalog
 
   The screenshot below illustrates the location where the properties are used in the GUI. The *company* and *author* properties have not been specified and are therefore not displayed.
  
-  [[/images/TclAppStoreGUI-Properties.png|align=center|width=961px|alt=Properties in the GUI]]
+  [[/images/TclAppStoreGUI-Properties.png|align=center|width=1172px|alt=Properties in the GUI]]
 
 
 ### Update the App XML File

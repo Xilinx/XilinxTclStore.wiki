@@ -1,3 +1,5 @@
+> **_The screenshots have been updated to the upcoming Vivado 2016.1 release_**
+
 # Opening and Browsing the App Repository
 In the menu bar, go choose *Tools->Xilinx Tcl Store*
 
@@ -6,17 +8,17 @@ Choose your app and click on install.  The procs defined in the app are now avai
 
 The following screenshot highlight the steps. It is recommended to refresh the catalog (*Refresh* button) to make sure that the last version of the app is installed.
 
-[[/images/TclAppStoreGUI-Install2.png|align=center|width=1241px|alt=Figure 1 - Install an App]]
+[[/images/TclAppStoreGUI-Install2.png|align=center|width=1245px|alt=Figure 1 - Install an App]]
 
 Once the app has been installed, the list Tcl procs available from the app is reported along with a one-line summary.
 
-[[/images/TclAppStoreGUI-ListProcs2.png|align=center|width=1241px|alt=Figure 2 - Available Tcl Procs]]
+[[/images/TclAppStoreGUI-ListProcs2.png|align=center|width=1245px|alt=Figure 2 - Available Tcl Procs]]
 
 # Getting Help from an Installed App
 
 Once an app has been installed, the proc names change as an hyperlink. Clicking on any proc name opens a context window with a *Help* menu item. Selecting *Help* opens an embedded help information for the selected proc.
 
-[[/images/TclAppStoreGUI-ProcHelp.png|align=center|width=1241px|alt=Figure 3 - Getting Help from a Proc]]
+[[/images/TclAppStoreGUI-ProcHelp.png|align=center|width=1245px|alt=Figure 3 - Getting Help from a Proc]]
 
 # Accessing the Tcl procs from an Installed App
 
@@ -62,15 +64,27 @@ Categories:
 xilinxtclstore, designutils, user-written
 ```
 
+# Acessing Source Code from an Installed App
+
+There are 2 ways to access the source code for an app or particular proc.
+
+The app summary includes a URL link to Github. Clicking this links opens the default browser to the app page inside GitHub repository. From there, the source code of invididual procs can be accessed:
+
+[[/images/TclAppStoreGUI-GithubAppSource.png|align=center|width=1245px|alt=Figure 4 - Acessing App Page under GitHub]]
+
+Once an app has been installed, the proc names change as an hyperlink. Clicking on any proc name opens a context window with a *View Source Code* menu item. Selecting *View Source Code* opens a windows with the source code of the selected proc.
+
+[[/images/TclAppStoreGUI-ProcSource.png|align=center|width=1245px|alt=Figure 5 - Displaying Source Code from a Proc]]
+
 # Updating an App
 If after refreshing the catalog a new version of an app is available, the app can be automatically updated by pushing the *Update* button. A warning icon on the app is showing that a new version is available.
 
-[[/images/TclAppStoreGUI-Update2.png|align=center|width=1020px|alt=Figure 4 - Update an App]]
+[[/images/TclAppStoreGUI-Update2.png|align=center|width=1245px|alt=Figure 6 - Update an App]]
 
 # Uninstalling an App
 Select the app that you have installed.  In the details section there is a hyperlink to uninstall.  Once you have uninstalled, the procs are no longer available at the Tcl command line.
 
-[[/images/TclAppStoreGUI-Uninstall2.png|align=center|width=1241px|alt=Figure 5 - Uninstall an App]]
+[[/images/TclAppStoreGUI-Uninstall2.png|align=center|width=1245px|alt=Figure 7 - Uninstall an App]]
 
 # Refreshing the Repository
 Click on the Refresh button in the Xilinx Tcl Store dialog.  This action queries the git repository and refresh the app catalog to get the latest version of each installed app.
@@ -82,7 +96,7 @@ For some companies that are concerned about applications querying information ou
 
 `set_param tclapp.enableGitAccess 0`
 
-[[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1241px|alt=Figure 6 - GIT Access Disabled]]
+[[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1245px|alt=Figure 8 - GIT Access Disabled]]
 
 #Shared or Local Repositories
 Vivado supports local repositories for sharing code locally rather than through the publicly github repository.  This is mainly used for testing and during the development stage for the Tcl Store. But it can as well be used to share private repos that should not be accessible to the public.  To point Vivado to a local repo, the following environment variable can be set:
