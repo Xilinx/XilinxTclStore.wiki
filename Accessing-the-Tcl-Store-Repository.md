@@ -68,9 +68,9 @@ xilinxtclstore, designutils, user-written
 
 There are 2 ways to access the source code for an app or particular proc.
 
-The app header includes a URL link to Github. Clicking this links opens the default browser directly to the app page inside GitHub. From there, the source code of invididual procs can be accessed:
+The app header includes a URL link to GitHub. Clicking this links opens the default browser directly to the app page inside GitHub. From there, the source code of individual procs can be accessed:
 
-[[/images/TclAppStoreGUI-GithubAppSource.png|align=center|width=1245px|alt=Figure 4 - Acessing App Page under GitHub]]
+[[/images/TclAppStoreGUI-GithubAppSource.png|align=center|width=1245px|alt=Figure 4 - Accessing App Page under GitHub]]
 
 Once an app has been installed, the proc names change as an hyperlink. Clicking on any proc name opens a context window with a *View Source Code* menu item. Selecting *View Source Code* opens a windows with the source code of the selected proc.
 
@@ -91,7 +91,7 @@ Select the app that you have installed.  In the details section there is a hyper
 [[/images/TclAppStoreGUI-Uninstall2.png|align=center|width=1245px|alt=Figure 7 - Uninstall an App]]
 
 # Searching the Tcl Store
-To search through the Tcl Store, use the embedded search located above the list of apps. The search apllies on the proc names and proc summaries. The list of apps is reduced to those having 1 or more matches. Once an app is selected, the matching areas are highlighted in whites when non-matching are greyed out.
+To search through the Tcl Store, use the embedded search located above the list of apps. The search applies on the proc names and proc summaries. The list of apps is reduced to those having 1 or more matches. Once an app is selected, the matching areas are highlighted in whites when non-matching are greyed out.
 
 [[/images/TclAppStoreGUI-Search2.png|align=center|width=1245px|alt=Figure 8 - Search the Tcl Store]]
 
