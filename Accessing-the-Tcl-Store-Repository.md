@@ -76,7 +76,7 @@ Once an app has been installed, the proc names change as an hyperlink. Clicking 
 
 [[/images/TclAppStoreGUI-ProcSource.png|align=center|width=1245px|alt=Figure 5 - Displaying Source Code from a Proc]]
 
-Note: If a proc depends on other procs, then those other procs won't displayed as dependencies cannot be extracted. In this case, the full code can be browsed from GitHub by following the app's URL
+Note: The Tcl Store does not track the procs dependencies. Only the content of the selected proc is displayed in the source window, not dependent procs. The full app code can be browsed from GitHub by following the app's URL.
 
 # Updating an App
 If after refreshing the catalog a new version of an app is available, the app can be automatically updated by pushing the *Update* button. A warning icon on the app is showing that a new version is available.
