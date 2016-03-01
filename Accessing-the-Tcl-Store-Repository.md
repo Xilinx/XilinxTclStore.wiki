@@ -81,6 +81,8 @@ Note: If a proc depends on other procs, then those other procs won't displayed a
 # Updating an App
 If after refreshing the catalog a new version of an app is available, the app can be automatically updated by pushing the *Update* button. A warning icon on the app is showing that a new version is available.
 
+Information regarding latest changes is available by clicking the *What's New' hyperlink.
+
 [[/images/TclAppStoreGUI-Update2.png|align=center|width=1245px|alt=Figure 6 - Update an App]]
 
 # Uninstalling an App
@@ -99,7 +101,7 @@ Click on the Installed tab in the Xilinx Tcl Store dialog.
 [[/images/TclAppStoreGUI-ListInstalled.png|align=center|width=1245px|alt=Figure 9 - List Installed Apps]]
 
 # Listing Apps that can be Updated
-After refreshing the catalog, if any update is available, you can click on the Updates tab in the Xilinx Tcl Store dialog. An app can be updated by clicking the Update button.
+After refreshing the catalog, if any update is available, you can click on the Updates tab in the Xilinx Tcl Store dialog to get a summary list of all apps that have an update. An app can be updated by clicking the Update button.
 
 [[/images/TclAppStoreGUI-ListUpdates.png|align=center|width=1245px|alt=Figure 10 - List Available Updates]]
 
@@ -108,12 +110,17 @@ Click on the Refresh button in the Xilinx Tcl Store dialog.  This action queries
 
 Refer to *Figure 1* above for the location of the *Refresh* button.
 
+# Reporting an Issue
+To report an issue for a paricular app or proc, click the *Support on GitHub* link on the top-right of the Tcl Store GUI. Clicking this links opens the default browser directly to the support page inside GitHub.
+
+[[/images/TclAppStoreGUI-GithubSupportPage.png|align=center|width=1245px|alt=Figure 11 - Getting Support]]
+
 # Disabling Catalog Refresh
 For some companies that are concerned about applications querying information outside their firewall, there is a feature to disable refreshing of the repository.  This prevents Vivado from querying the app catalog - and users are limited to the current static version of the repository.  To disable refresh capability, the following Tcl param can be set in the startup init.tcl script for all Vivado sessions:
 
 `set_param tclapp.enableGitAccess 0`
 
-[[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1245px|alt=Figure 11 - GIT Access Disabled]]
+[[/images/TclAppStoreGUI-GitDisabled2.png|align=center|width=1245px|alt=Figure 12 - GIT Access Disabled]]
 
 #Shared or Local Repositories
 Vivado supports local repositories for sharing code locally rather than through the publicly github repository.  This is mainly used for testing and during the development stage for the Tcl Store. But it can as well be used to share private repos that should not be accessible to the public.  To point Vivado to a local repo, the following environment variable can be set:
