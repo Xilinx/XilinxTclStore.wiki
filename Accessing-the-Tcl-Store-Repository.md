@@ -91,7 +91,7 @@ Select the app that you have installed.  In the details section there is a hyper
 [[/images/TclAppStoreGUI-Uninstall2.png|align=center|width=1245px|alt=Figure 7 - Uninstall an App]]
 
 # Searching the Tcl Store
-To search through the Tcl Store, use the embedded search located above the list of apps. The search applies on the proc names and proc summaries. The list of apps is reduced to those having 1 or more matches. Once an app is selected, the matching areas are highlighted in whites when non-matching are greyed out.
+To search through the Tcl Store, use the embedded search bar located above the list of apps. The search applies on the proc names and proc summaries. The list of apps is reduced to those having 1 or more matches. Once an app is selected, the matching areas are highlighted in whites when non-matching ones are greyed out.
 
 [[/images/TclAppStoreGUI-Search2.png|align=center|width=1245px|alt=Figure 8 - Search the Tcl Store]]
 
