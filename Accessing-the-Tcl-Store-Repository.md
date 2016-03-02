@@ -111,7 +111,7 @@ Click on the Refresh button in the Xilinx Tcl Store dialog.  This action queries
 Refer to *Figure 1* above for the location of the *Refresh* button.
 
 # Reporting an Issue
-To report an issue for a paricular app or proc, click the *Support on GitHub* link on the top-right of the Tcl Store GUI. Clicking this links opens the default browser directly to the support page inside GitHub.
+To report an issue for a particular app or proc, click the *Support on GitHub* link on the top-right of the Tcl Store GUI. Clicking this links opens the default browser directly to the Tcl Store support page inside GitHub.
 
 [[/images/TclAppStoreGUI-GithubSupportPage.png|align=center|width=1245px|alt=Figure 11 - Getting Support]]
 
