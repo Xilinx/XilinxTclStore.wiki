@@ -18,18 +18,18 @@
   
   3. Fill up the title and comment fields
 
-  The app name and proc name should be mentioned in the title with the following format (\<APP_NAME\>::\<PROC_NAME\>)
+  The app name and proc name should be mentioned at the beginning of the title with the following format (\<APP_NAME\>::\<PROC_NAME\>)
 
   For example:
   ```bash
-  <TITLE> = Needs runtime improvement (designutils::get_inter_slr_nets)
+  <TITLE> = (designutils::get_inter_slr_nets) Needs runtime improvement
   ```
   The *Comment* field should have detailed explanations regarding the issue or request. 
 
   Some of the information that must be provided are:
 
       * Vivado release
-      * Technology
+      * Xilinx Family (7-serie/UltraScale/...)
       * App version (available through the Xilinx Tcl Store GUI)
 
   4. Submit the issue
