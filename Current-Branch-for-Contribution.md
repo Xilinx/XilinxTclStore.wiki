@@ -5,7 +5,7 @@
 
 | Vivado Release | Git Branch  | Status  |
 | -------------  |:-----------:| :------:|
-| 2016.2         | master      | Opened to contributions |
+| 2016.2         | 2016.2      | Opened to contributions |
 | 2016.1         | ~~2016.1~~  | Closed to contributions |
 | 2015.4         | ~~2015.4~~  | Closed to contributions |
 | 2015.3         | ~~2015.3~~  | Closed to contributions |
