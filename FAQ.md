@@ -116,7 +116,7 @@ git config --global http.proxy proxy:8080
 ```
 The common issues with the proxy are:
 * The network is configured with proxy and *git* doesn’t know about the proxy settings. This may happen when you switch from one network (without proxy) to a network (with proxy)
-* The network is configured without a proxy but git is configured with a proxy. This may happen when you switch from one network (with proxy & had *git* configured to proxy) to a network (without proxy but *git* still has old proxy settings)
+* The network is configured without a proxy but *git* is configured with a proxy. This may happen when you switch from one network (with proxy & had *git* configured to proxy) to a network (without proxy but *git* still has old proxy settings)
 * The network latency is quite high and the request times out. See param *tclapp.gitTimeOut*
 * The network has ssl certificates issue over https – which leads to network request failures (mail chain doesn’t indicate this issue)
 
