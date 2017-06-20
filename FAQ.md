@@ -103,3 +103,9 @@
 14. How can I setup a common repository to be shared among users?
 
   [Click Here for User Case]([Use-Case]-Single-Repository-with-Multiple-Users)
+
+15. How to set the proxy to access Github.com and refresh the Tcl Store catalog?
+
+To refresh the Tcl Store catalog, Vivado tool needs to access Github.com through the *git* command. The proxy to enable Vivado tool to access Github is the same as the proxy to enable *git* to access Github. Please check with your IT department for the correct way to set the *git* proxy.
+
+Some useful information can be found [here](https://git-scm.com/docs/git-config) and [here](https://gist.github.com/evantoli/f8c23a37eb3558ab8765)
