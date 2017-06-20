@@ -88,6 +88,8 @@
   # Or more if necessary
   ```
 
+Please, refer to this [answer record](https://www.xilinx.com/support/answers/61051.html).
+
 12. How to delete the forked repository under GitHub?
 
   The forked repository can be deleted under GitHub through the *Settings* page. You will need to browse your forked repository
@@ -106,6 +108,11 @@
 
 15. How to set the proxy to access Github.com and refresh the Tcl Store catalog?
 
-To refresh the Tcl Store catalog, Vivado tool needs to access Github.com through the *git* command. The proxy to enable Vivado tool to access Github is the same as the proxy to enable *git* to access Github. Please check with your IT department for the correct way to set the *git* proxy.
+To refresh the Tcl Store catalog, Vivado tool needs to access Github.com through the *git* command. The proxy to enable Vivado tool to access Github is the same as the proxy to enable the *git* command to access Github. Please check with your IT department for the correct way to set the *git* proxy.
+
+For example:
+```tcl
+git config --global http.proxy proxy:8080
+```
 
 Some useful information can be found [here](https://git-scm.com/docs/git-config) and [here](https://gist.github.com/evantoli/f8c23a37eb3558ab8765)
