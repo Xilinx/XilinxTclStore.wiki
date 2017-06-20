@@ -108,11 +108,16 @@ Please, refer to this [answer record](https://www.xilinx.com/support/answers/610
 
 15. How to set the proxy to access Github.com and refresh the Tcl Store catalog?
 
-To refresh the Tcl Store catalog, Vivado tool needs to access Github.com through the *git* command. The proxy to enable Vivado tool to access Github is the same as the proxy to enable the *git* command to access Github. Please check with your IT department for the correct way to set the *git* proxy.
+To refresh the Tcl Store catalog, Vivado tool accesses Github.com through the *git* command. To enable Vivado tool to access Github, you must enable the *git* command to access Github. Please check with your IT department for the correct way to set the *git* proxy for your network.
 
 For example:
 ```tcl
 git config --global http.proxy proxy:8080
 ```
+The common issues with the proxy are:
+* The network is configured with proxy and *git* doesn’t know about the proxy settings. This may happen when you switch from one network (without proxy) to a network (with proxy)
+* The network is configured without a proxy but git is configured with a proxy. This may happen when you switch from one network (with proxy & had *git* configured to proxy) to a network (without proxy but *git* still has old proxy settings)
+* The network latency is quite high and the request times out. See param *tclapp.gitTimeOut*
+* The network has ssl certificates issue over https – which leads to network request failures (mail chain doesn’t indicate this issue)
 
 Some useful information can be found [here](https://git-scm.com/docs/git-config) and [here](https://gist.github.com/evantoli/f8c23a37eb3558ab8765)
