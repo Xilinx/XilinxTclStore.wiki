@@ -40,7 +40,7 @@
 
 6. Who are the Xilinx Gate Keepers?
 
-  The Gate Keepers are Greg Daughtry (daughtry@xilinx.com), David Pefourque (dpefour@xilinx.com) and Raj Klair (rvklair@xilinx.com).
+  The Gate Keepers are David Pefourque (dpefour@xilinx.com) and Raj Klair (rvklair@xilinx.com).
 
 7. Who do I contact for a bug report or an enhancement request?
 
