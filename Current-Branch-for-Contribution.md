@@ -6,7 +6,7 @@
 | Vivado Release | Git Branch  | Status  |
 | -------------  |:-----------:| :------:|
 | 2019.2         | master      | Opened to contributions |
-| 2019.1         | ~~2019.1~~  | Opened to contributions |
+| 2019.1         | ~~2019.1~~  | Closed to contributions |
 | 2018.3         | ~~2018.3~~  | Closed to contributions |
 | 2018.2         | ~~2018.2~~  | Closed to contributions |
 | 2018.1         | ~~2018.1~~  | Closed to contributions |
