@@ -5,7 +5,9 @@
 
 | Vivado Release | Git Branch  | Status  |
 | -------------  |:-----------:| :------:|
-| 2022.1         | master      | Opened to contributions |
+| 2023.1         | master      | Opened to contributions |
+| 2022.2         | 2022.2      | Opened to contributions |
+| 2022.1         | ~~2022.1~~  | Closed to contributions |
 | 2021.2         | ~~2021.2~~  | Closed to contributions |
 | 2021.1         | ~~2021.1~~  | Closed to contributions |
 | 2020.2         | ~~2020.2~~  | Closed to contributions |
